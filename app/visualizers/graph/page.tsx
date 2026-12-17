@@ -1,6 +1,7 @@
 "use client"
 import { useState, useEffect, useRef } from "react"
 import { VisualizerLayout } from "../../../components/visualizer-layout"
+import { PseudocodeBlock } from "@/components/pseudocode-block"
 import { Button } from "../../../components/ui/button"
 import { Input } from "../../../components/ui/input"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "../../../components/ui/card"
@@ -913,9 +914,11 @@ export default function GraphVisualizerPage() {
     setDraggedNodeId(nodeId)
     const svgRect = svgRef.current?.getBoundingClientRect()
     if (svgRect) {
+      const scaleX = 800 / svgRect.width
+      const scaleY = 500 / svgRect.height
       setDragOffset({
-        x: e.clientX - svgRect.left - node.x,
-        y: e.clientY - svgRect.top - node.y,
+        x: (e.clientX - svgRect.left) * scaleX - node.x,
+        y: (e.clientY - svgRect.top) * scaleY - node.y,
       })
     }
     e.preventDefault()
@@ -924,12 +927,14 @@ export default function GraphVisualizerPage() {
   const handleMouseMove = (e: React.MouseEvent) => {
     if (!isDragging || !draggedNodeId || !svgRef.current) return
     const svgRect = svgRef.current.getBoundingClientRect()
-    const newX = e.clientX - svgRect.left - dragOffset.x
-    const newY = e.clientY - svgRect.top - dragOffset.y
+    const scaleX = 800 / svgRect.width
+    const scaleY = 500 / svgRect.height
+    const newX = (e.clientX - svgRect.left) * scaleX - dragOffset.x
+    const newY = (e.clientY - svgRect.top) * scaleY - dragOffset.y
     setNodes(prev =>
       prev.map(node =>
         node.id === draggedNodeId
-          ? { ...node, x: Math.max(20, Math.min(780, newX)), y: Math.max(20, Math.min(480, newY)) }
+          ? { ...node, x: Math.max(24, Math.min(776, newX)), y: Math.max(24, Math.min(476, newY)) }
           : node
       )
     )
@@ -945,12 +950,14 @@ export default function GraphVisualizerPage() {
       const handleGlobalMouseMove = (e: MouseEvent) => {
         if (!svgRef.current) return
         const svgRect = svgRef.current.getBoundingClientRect()
-        const newX = e.clientX - svgRect.left - dragOffset.x
-        const newY = e.clientY - svgRect.top - dragOffset.y
+        const scaleX = 800 / svgRect.width
+        const scaleY = 500 / svgRect.height
+        const newX = (e.clientX - svgRect.left) * scaleX - dragOffset.x
+        const newY = (e.clientY - svgRect.top) * scaleY - dragOffset.y
         setNodes(prev =>
           prev.map(node =>
             node.id === draggedNodeId
-              ? { ...node, x: Math.max(20, Math.min(780, newX)), y: Math.max(20, Math.min(480, newY)) }
+              ? { ...node, x: Math.max(24, Math.min(776, newX)), y: Math.max(24, Math.min(476, newY)) }
               : node
           )
         )
@@ -974,9 +981,9 @@ export default function GraphVisualizerPage() {
     return (
       <svg
         ref={svgRef}
-        width="100%"
-        height="500"
-        className="border rounded-lg bg-white mx-auto block max-w-full"
+        viewBox="0 0 800 500"
+        preserveAspectRatio="xMidYMid meet"
+        className="w-full h-auto max-w-[800px] border border-border rounded-lg bg-card mx-auto block"
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUp}
       >
@@ -1020,21 +1027,34 @@ export default function GraphVisualizerPage() {
                 y1={startY}
                 x2={endX}
                 y2={endY}
-                stroke={isPathEdge ? "#22c55e" : isHighlighted ? "#6366f1" : "#e5e7eb"}
-                strokeWidth={isPathEdge ? 4 : isHighlighted ? 3 : 2}
+                stroke={isPathEdge ? "#22c55e" : isHighlighted ? "#6366f1" : "hsl(var(--border))"}
+                strokeWidth={isPathEdge ? 3.5 : isHighlighted ? 3 : 2}
                 markerEnd={isDirected ? "url(#arrowhead)" : undefined}
-                style={{ transition: "stroke 0.3s, strokeWidth 0.3s" as any }}
+                style={{ transition: "stroke 0.3s, stroke-width 0.3s" }}
               />
               {isWeighted && edge.weight !== undefined && (
-                <text
-                  x={(startX + endX) / 2 + 10 * -normY}
-                  y={(startY + endY) / 2 + 10 * normX}
-                  textAnchor="middle"
-                  className="text-xs font-bold fill-blue-600"
-                  style={{ userSelect: "none" }}
-                >
-                  {edge.weight}
-                </text>
+                <g style={{ userSelect: "none" }}>
+                  <rect
+                    x={(startX + endX) / 2 + 12 * -normY - 12}
+                    y={(startY + endY) / 2 + 12 * normX - 9}
+                    width="24"
+                    height="18"
+                    rx="4"
+                    fill="hsl(var(--card))"
+                    stroke="hsl(var(--border))"
+                    strokeWidth="1"
+                  />
+                  <text
+                    x={(startX + endX) / 2 + 12 * -normY}
+                    y={(startY + endY) / 2 + 12 * normX}
+                    textAnchor="middle"
+                    dominantBaseline="central"
+                    className="text-[11px] font-mono font-semibold"
+                    fill="hsl(var(--foreground))"
+                  >
+                    {edge.weight}
+                  </text>
+                </g>
               )}
             </g>
           )
@@ -1059,7 +1079,7 @@ export default function GraphVisualizerPage() {
                       : isStart ? "#22c55e"
                         : isTarget ? "#ef4444"
                           : isVisited ? "#f59e0b"
-                            : "#ffffff"
+                            : "hsl(var(--card))"
                 }
                 stroke={
                   isPathNode ? "#16a34a"
@@ -1067,7 +1087,7 @@ export default function GraphVisualizerPage() {
                       : isStart ? "#16a34a"
                         : isTarget ? "#dc2626"
                           : isVisited ? "#d97706"
-                            : "#6b7280"
+                            : "hsl(var(--muted-foreground))"
                 }
                 strokeWidth="2"
                 className="cursor-move"
@@ -1076,16 +1096,23 @@ export default function GraphVisualizerPage() {
               />
               <text
                 x={node.x}
-                y={node.y + 5}
+                y={node.y}
                 textAnchor="middle"
-                className="text-sm font-bold pointer-events-none"
-                fill={isPathNode || isCurrent || isStart || isTarget || isVisited ? "#ffffff" : "#374151"}
+                dominantBaseline="central"
+                className="text-sm font-semibold pointer-events-none select-none"
+                fill={isPathNode || isCurrent || isStart || isTarget || isVisited ? "#ffffff" : "hsl(var(--foreground))"}
               >
                 {node.label}
               </text>
               {distance !== undefined && (
-                <text x={node.x} y={node.y - 30} textAnchor="middle" className="text-xs font-bold fill-blue-600">
-                  d: {distance}
+                <text
+                  x={node.x}
+                  y={node.y - 28}
+                  textAnchor="middle"
+                  className="text-[11px] font-mono font-semibold"
+                  fill="hsl(var(--muted-foreground))"
+                >
+                  d:{distance}
                 </text>
               )}
             </g>
@@ -1257,25 +1284,7 @@ export default function GraphVisualizerPage() {
         </div>
 
         {/* Pseudocode Panel */}
-        <Card className="h-fit">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-lg">Pseudocode</CardTitle>
-          </CardHeader>
-          <div className="font-mono text-sm bg-muted p-4 rounded-md max-h-96 overflow-y-auto">
-            {currentPseudocode.map((line, index) => (
-              <div
-                key={index}
-                className={`py-1 px-2 rounded ${currentCodeLine === index + 1
-                  ? "bg-primary/20 border-l-4 border-primary text-primary-foreground"
-                  : "text-muted-foreground"
-                  }`}
-              >
-                <span className="text-xs text-muted-foreground/70 mr-3">{index + 1}</span>
-                {line || "\u00A0"}
-              </div>
-            ))}
-          </div>
-        </Card>
+        <PseudocodeBlock lines={currentPseudocode} activeLine={currentCodeLine} />
 
         {/* Controls */}
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -1569,7 +1578,7 @@ export default function GraphVisualizerPage() {
           <CardContent>
             <div className="flex flex-wrap gap-4 text-sm">
               <div className="flex items-center gap-2">
-                <div className="w-4 h-4 bg-white border-2 border-gray-400 rounded-full"></div>
+                <div className="w-4 h-4 bg-card border-2 border-muted-foreground rounded-full"></div>
                 <span>Unvisited</span>
               </div>
               <div className="flex items-center gap-2">

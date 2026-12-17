@@ -600,7 +600,8 @@ export default function SocialNetworkAnalyzer() {
       <svg
         ref={svgRef}
         viewBox="0 0 800 400"
-        className="w-full h-auto max-w-[800px] border rounded-lg bg-white"
+        preserveAspectRatio="xMidYMid meet"
+        className="w-full h-auto max-w-[800px] border border-border rounded-lg bg-card mx-auto block"
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUp}
       >
@@ -614,7 +615,7 @@ export default function SocialNetworkAnalyzer() {
           const normX = dx / len
           const normY = dy / len
           // Color based on connection type
-          let strokeColor = "#e5e7eb"
+          let strokeColor = "hsl(var(--border))"
           if (conn.type === "professional") strokeColor = "#3b82f6"
           else if (conn.type === "personal") strokeColor = "#10b981"
           else if (conn.type === "other") strokeColor = "#f59e0b"
@@ -630,15 +631,28 @@ export default function SocialNetworkAnalyzer() {
                 strokeWidth={conn.isHighlighted ? "3" : "2"}
                 style={{ transition: "stroke 0.3s, stroke-width 0.3s" }}
               />
-              <text
-                x={(fromPerson.x + toPerson.x) / 2 + 10 * -normY}
-                y={(fromPerson.y + toPerson.y) / 2 + 10 * normX}
-                textAnchor="middle"
-                className="text-xs font-bold fill-blue-600"
-                style={{ userSelect: "none" }}
-              >
-                {conn.weight}
-              </text>
+              <g style={{ userSelect: "none" }}>
+                <rect
+                  x={(fromPerson.x + toPerson.x) / 2 + 12 * -normY - 11}
+                  y={(fromPerson.y + toPerson.y) / 2 + 12 * normX - 8}
+                  width="22"
+                  height="16"
+                  rx="4"
+                  fill="hsl(var(--card))"
+                  stroke="hsl(var(--border))"
+                  strokeWidth="1"
+                />
+                <text
+                  x={(fromPerson.x + toPerson.x) / 2 + 12 * -normY}
+                  y={(fromPerson.y + toPerson.y) / 2 + 12 * normX}
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  className="text-[11px] font-mono font-semibold"
+                  fill="hsl(var(--foreground))"
+                >
+                  {conn.weight}
+                </text>
+              </g>
             </g>
           )
         })}
@@ -646,15 +660,15 @@ export default function SocialNetworkAnalyzer() {
           const isSelected = person.id === selectedPerson
           const isRecommended = recommendations.includes(person.id)
           const radius = 20
-          let fillColor = "#ffffff"
-          let strokeColor = "#6b7280"
+          let fillColor = "hsl(var(--card))"
+          let strokeColor = "hsl(var(--muted-foreground))"
           if (analysisMode === "community" && person.color) {
             fillColor = person.color
             strokeColor = person.color
           } else if (analysisMode === "influence" && person.influence) {
             const maxInfluence = Math.max(...people.map((p) => p.influence || 0))
             const intensity = (person.influence! / maxInfluence) * 100
-            fillColor = intensity > 50 ? "#f59e0b" : "#ffffff"
+            fillColor = intensity > 50 ? "#f59e0b" : "hsl(var(--card))"
             strokeColor = "#f59e0b"
           } else if (analysisMode === "advanced" && person.betweenness) {
             const intensity = person.betweenness * 100
@@ -682,10 +696,11 @@ export default function SocialNetworkAnalyzer() {
               />
               <text
                 x={person.x}
-                y={person.y + 5}
+                y={person.y}
                 textAnchor="middle"
-                className="text-sm font-bold pointer-events-none"
-                fill={fillColor === "#ffffff" ? "#374151" : "#ffffff"}
+                dominantBaseline="central"
+                className="text-sm font-semibold pointer-events-none select-none"
+                fill={fillColor === "hsl(var(--card))" ? "hsl(var(--foreground))" : "#ffffff"}
               >
                 {person.name}
               </text>
@@ -1257,7 +1272,7 @@ export default function SocialNetworkAnalyzer() {
           <CardContent>
             <div className="flex flex-wrap gap-4 text-sm">
               <div className="flex items-center gap-2">
-                <div className="w-4 h-4 bg-white border-2 border-gray-400 rounded-full"></div>
+                <div className="w-4 h-4 bg-card border-2 border-muted-foreground rounded-full"></div>
                 <span>Regular Person</span>
               </div>
               <div className="flex items-center gap-2">

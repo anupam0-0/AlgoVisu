@@ -624,7 +624,7 @@ export default function SortingVisualizerPage() {
                   <span className="text-muted-foreground text-sm italic">Empty</span>
                 ) : (
                   sortSteps[currentStep].callStack!.map((frame, i) => (
-                    <div key={i} className={`px-2 py-1 text-xs md:text-sm border rounded-md font-mono ${i === sortSteps[currentStep].callStack!.length - 1 ? 'bg-purple-200 text-purple-900 border-purple-400 font-bold -translate-y-1 transition-transform' : 'bg-slate-100 text-slate-700 border-slate-300'}`}>
+                    <div key={i} className={`px-2 py-1 text-xs md:text-sm border rounded-md font-mono ${i === sortSteps[currentStep].callStack!.length - 1 ? 'bg-purple-500/20 text-purple-700 dark:text-purple-200 border-purple-400 font-bold -translate-y-1 transition-transform' : 'bg-muted text-muted-foreground border-border'}`}>
                       qs({frame.left}, {frame.right})
                     </div>
                   ))

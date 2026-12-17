@@ -267,8 +267,8 @@ export default function MSTClusteringPage() {
             <div className="w-full space-y-6">
                 {/* Visualization */}
                 <div className="flex justify-center">
-                    <div className="border rounded-lg bg-gray-50 p-4 w-full flex justify-center">
-                        <svg viewBox="0 0 600 500" className="w-full h-auto max-w-[600px] bg-white rounded">
+                    <div className="border border-border rounded-lg bg-muted/20 p-3 w-full flex justify-center">
+                        <svg viewBox="0 0 600 500" preserveAspectRatio="xMidYMid meet" className="w-full h-auto max-w-[600px] bg-card rounded-md border border-border mx-auto block">
                             {/* Cluster edges (remaining MST edges) */}
                             {clusterEdges.map((edge, idx) => {
                                 const p1 = points.find(p => p.id === edge.from)!
@@ -280,8 +280,9 @@ export default function MSTClusteringPage() {
                                         y1={p1.y}
                                         x2={p2.x}
                                         y2={p2.y}
-                                        stroke="#4b5563"
+                                        stroke="hsl(var(--muted-foreground))"
                                         strokeWidth="2"
+                                        strokeOpacity="0.65"
                                     />
                                 )
                             })}
@@ -297,14 +298,15 @@ export default function MSTClusteringPage() {
                                             cy={point.y}
                                             r="8"
                                             fill={color}
-                                            stroke="#1e293b"
-                                            strokeWidth="1.5"
+                                            stroke="hsl(var(--background))"
+                                            strokeWidth="2"
                                         />
                                         <text
                                             x={point.x}
-                                            y={point.y + 20}
+                                            y={point.y + 18}
                                             textAnchor="middle"
-                                            className="text-xs font-medium fill-gray-700"
+                                            className="text-xs font-medium select-none"
+                                            fill="hsl(var(--foreground))"
                                         >
                                             {point.id}
                                         </text>

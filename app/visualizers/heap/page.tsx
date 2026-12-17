@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { VisualizerLayout } from "../../../components/visualizer-layout"
+import { PseudocodeBlock } from "@/components/pseudocode-block"
 import { Button } from "../../../components/ui/button"
 import { Input } from "../../../components/ui/input"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "../../../components/ui/card"
@@ -10,14 +11,13 @@ import { Plus, X, BarChart3, Zap, Volume2, VolumeX } from "lucide-react"
 
 import { useAudioNarration } from "../../../lib/hooks/useAudioNarration"
 import { VideoEmbed } from "../../../components/ui/video-embed"
-
-type HeapType = "min" | "max"
-type HeapStep = {
-  description: string
-  heap: number[]
-  highlightedIndices: number[]
-  codeLine: number
-}
+import {
+  HeapType,
+  HeapStep,
+  insertIntoHeap,
+  extractHeapRoot,
+  buildHeap,
+} from "../../../lib/algorithms/heap"
 
 const pseudocode = [
   "function insert(value):",
@@ -92,96 +92,31 @@ export default function HeapVisualizer() {
     stop()
   }
 
-  // --- Heap helpers that adapt to min/max cleanly ---
-
-  /** True if the pair (parentIdx, childIdx) already satisfies the heap property. */
-  const satisfiesProperty = (parentIdx: number, childIdx: number, arr: number[]) => {
-    if (childIdx < 0 || childIdx >= arr.length) return true
-    if (heapType === "min") return arr[parentIdx] <= arr[childIdx]
-    return arr[parentIdx] >= arr[childIdx]
-  }
-
-  /** For heapify-up: should parent and child be swapped? */
-  const shouldSwapUp = (parentIdx: number, childIdx: number, arr: number[]) => {
-    if (heapType === "min") return arr[parentIdx] > arr[childIdx]
-    return arr[parentIdx] < arr[childIdx]
-  }
-
-  /** For heapify-down: pick the child (left/right) that should win the comparison. */
-  const selectSwapChild = (index: number, arr: number[]) => {
-    const left = 2 * index + 1
-    const right = 2 * index + 2
-    const n = arr.length
-    if (left >= n) return -1
-    if (right >= n) return left
-    if (heapType === "min") {
-      return arr[left] <= arr[right] ? left : right
+  const handleHeapTypeChange = (nextType: HeapType) => {
+    if (nextType === heapType) return
+    setHeapType(nextType)
+    if (heap.length > 0) {
+      const result = buildHeap(heap, nextType)
+      setHeap(result.heap)
+      setSteps(result.steps)
+      setCurrentStep(0)
+      announce(`Switched to ${nextType}-heap and rebuilt heap`)
     } else {
-      return arr[left] >= arr[right] ? left : right
+      setSteps([])
+      setCurrentStep(0)
+      setCurrentCodeLine(-1)
     }
-  }
-
-  const addStep = (description: string, heapState: number[], highlighted: number[], codeLine: number) => {
-    setSteps(prev => [...prev, { description, heap: [...heapState], highlightedIndices: [...highlighted], codeLine }])
   }
 
   // --- Insert (heapify up) ---
   const handleInsert = () => {
+    if (inputValue.trim() === "") return
     const val = Number(inputValue)
-    if (isNaN(val)) return
+    if (!Number.isFinite(val)) return
 
-    let arr = [...heap, val]
-    const localSteps: HeapStep[] = []
-
-    localSteps.push({
-      description: `Inserted ${val} at index ${arr.length - 1}.`,
-      heap: [...arr],
-      highlightedIndices: [arr.length - 1],
-      codeLine: 2,
-    })
-
-    let idx = arr.length - 1
-    while (idx > 0) {
-      const parent = Math.floor((idx - 1) / 2)
-
-      localSteps.push({
-        description: `Compare child index ${idx} (value ${arr[idx]}) with parent index ${parent} (value ${arr[parent]}).`,
-        heap: [...arr],
-        highlightedIndices: [idx, parent],
-        codeLine: 7,
-      })
-
-      if (!shouldSwapUp(parent, idx, arr)) {
-        localSteps.push({
-          description: `Heap property satisfied. Stop heapify-up.`,
-          heap: [...arr],
-          highlightedIndices: [idx, parent],
-          codeLine: 8,
-        })
-        break
-      }
-
-      // capture values for correct narration before swap
-      const beforeParentVal = arr[parent]
-      const beforeChildVal = arr[idx]
-        ;[arr[parent], arr[idx]] = [arr[idx], arr[parent]]
-      localSteps.push({
-        description: `Swapped child (${beforeChildVal}) with parent (${beforeParentVal}).`,
-        heap: [...arr],
-        highlightedIndices: [parent, idx],
-        codeLine: 9,
-      })
-      idx = parent
-      localSteps.push({
-        description: `Move up to index ${idx}.`,
-        heap: [...arr],
-        highlightedIndices: [idx],
-        codeLine: 10,
-      })
-    }
-
-    setHeap(arr)
-    setSteps(localSteps)
+    const result = insertIntoHeap(heap, val, heapType)
+    setHeap(result.heap)
+    setSteps(result.steps)
     setCurrentStep(0)
     setInputValue("")
     announce(`Inserted ${val}`)
@@ -191,74 +126,13 @@ export default function HeapVisualizer() {
   const handleExtract = () => {
     if (heap.length === 0) return
 
-    let arr = [...heap]
-    const root = arr[0]
-    const last = arr.pop()!
-
-    if (arr.length === 0) {
-      // only one element
-      setHeap([])
-      setSteps([{ description: `Extracted root ${root}. Heap is now empty.`, heap: [], highlightedIndices: [], codeLine: 12 }])
-      setCurrentStep(0)
-      return
-    }
-
-    arr[0] = last
-    const localSteps: HeapStep[] = []
-
-    localSteps.push({
-      description: `Replaced root (${root}) with last element (${last}).`,
-      heap: [...arr],
-      highlightedIndices: [0],
-      codeLine: 15,
-    })
-
-    let idx = 0
-    while (true) {
-      const left = 2 * idx + 1
-      const right = 2 * idx + 2
-      const best = selectSwapChild(idx, arr)
-
-      localSteps.push({
-        description: `Check children of index ${idx} → left: ${left}, right: ${right}.`,
-        heap: [...arr],
-        highlightedIndices: [idx, left, right].filter(i => i < arr.length),
-        codeLine: 21,
-      })
-
-      if (best === -1 || satisfiesProperty(idx, best, arr)) {
-        localSteps.push({
-          description: `Heap property satisfied at index ${idx}. Stop heapify-down.`,
-          heap: [...arr],
-          highlightedIndices: [idx],
-          codeLine: 22,
-        })
-        break
-      }
-
-      const beforeParentVal = arr[idx]
-      const beforeChildVal = arr[best]
-        ;[arr[idx], arr[best]] = [arr[best], arr[idx]]
-      localSteps.push({
-        description: `Swapped parent (${beforeParentVal}) with child (${beforeChildVal}) at index ${best}.`,
-        heap: [...arr],
-        highlightedIndices: [idx, best],
-        codeLine: 24,
-      })
-      idx = best
-    }
-
-    localSteps.push({
-      description: `Extracted root ${root}.`,
-      heap: [...arr],
-      highlightedIndices: [],
-      codeLine: 16,
-    })
-
-    setHeap(arr)
-    setSteps(localSteps)
+    const result = extractHeapRoot(heap, heapType)
+    setHeap(result.heap)
+    setSteps(result.steps)
     setCurrentStep(0)
-    announce(`Extracted root ${root}`)
+    if (result.extracted !== null && result.extracted !== undefined) {
+      announce(`Extracted root ${result.extracted}`)
+    }
   }
 
   // --- Build heap (Floyd) ---
@@ -268,48 +142,13 @@ export default function HeapVisualizer() {
       .map(s => s.trim())
       .filter(s => s !== "")
       .map(Number)
-      .filter(n => !isNaN(n))
+      .filter(n => Number.isFinite(n))
 
     if (arr.length === 0) return
 
-    let a = [...arr]
-    const localSteps: HeapStep[] = []
-
-    localSteps.push({
-      description: `Starting with array: [${arr.join(", ")}]`,
-      heap: [...a],
-      highlightedIndices: [],
-      codeLine: 29,
-    })
-
-    const n = a.length
-    for (let i = Math.floor(n / 2) - 1; i >= 0; i--) {
-      localSteps.push({
-        description: `Heapify-down from index ${i} (value ${a[i]}).`,
-        heap: [...a],
-        highlightedIndices: [i],
-        codeLine: 33,
-      })
-
-      let idx = i
-      while (true) {
-        const best = selectSwapChild(idx, a)
-        if (best === -1 || satisfiesProperty(idx, best, a)) break
-        const beforeParentVal = a[idx]
-        const beforeChildVal = a[best]
-          ;[a[idx], a[best]] = [a[best], a[idx]]
-        localSteps.push({
-          description: `Swapped (${beforeParentVal}) with (${beforeChildVal}) during heapify.`,
-          heap: [...a],
-          highlightedIndices: [idx, best],
-          codeLine: 24,
-        })
-        idx = best
-      }
-    }
-
-    setHeap(a)
-    setSteps(localSteps)
+    const result = buildHeap(arr, heapType)
+    setHeap(result.heap)
+    setSteps(result.steps)
     setCurrentStep(0)
     setArrayInput("")
     announce(`Built heap from array`)
@@ -500,7 +339,7 @@ export default function HeapVisualizer() {
               <Button
                 variant={heapType === "min" ? "default" : "outline"}
                 size="sm"
-                onClick={() => setHeapType("min")}
+                onClick={() => handleHeapTypeChange("min")}
                 className="w-full justify-start"
               >
                 Min-Heap
@@ -508,7 +347,7 @@ export default function HeapVisualizer() {
               <Button
                 variant={heapType === "max" ? "default" : "outline"}
                 size="sm"
-                onClick={() => setHeapType("max")}
+                onClick={() => handleHeapTypeChange("max")}
                 className="w-full justify-start"
               >
                 Max-Heap
@@ -577,27 +416,7 @@ export default function HeapVisualizer() {
           </CardContent>
         </Card>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Pseudocode</CardTitle>
-          </CardHeader>
-          <div className="font-mono font-medium text-sm bg-muted p-4 rounded-md max-h-96 overflow-y-auto">
-            {pseudocode.map((line, index) => (
-              <div
-                key={index}
-                className={`
-                  py-1 px-2 rounded
-                  ${currentCodeLine === index + 1
-                    ? "bg-primary/5 border-l-4 border-purple-500 text-primary-foreground text-purple-500 font-medium"
-                    : "text-foreground"}
-                `}
-              >
-                <span className="text-xs text-muted-foreground/70 mr-3">{index + 1}</span>
-                {line || "\u00A0"}
-              </div>
-            ))}
-          </div>
-        </Card>
+        <PseudocodeBlock lines={pseudocode} activeLine={currentCodeLine} />
 
         {steps.length > 0 && (
           <Card>
@@ -605,7 +424,7 @@ export default function HeapVisualizer() {
               <CardTitle>Current Step</CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="text-sm p-3 bg-accent/10 bg-neutral-100 rounded-lg border border-accent/20">
+              <div className="text-sm p-3 bg-muted/60 rounded-lg border border-border text-foreground">
                 {currentStepData.description}
               </div>
             </CardContent>

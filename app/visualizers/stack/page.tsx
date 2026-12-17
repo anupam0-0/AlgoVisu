@@ -33,7 +33,7 @@ const typeDetails: Record<
   StackType,
   {
     title: string;
-    icon: JSX.Element;
+    icon: React.ReactElement;
     description: string;
     howItWorks: string[];
     useCases: string[];

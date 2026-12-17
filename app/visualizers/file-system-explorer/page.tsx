@@ -266,7 +266,7 @@ export default function FileSystemExplorerPage() {
   }, [root, search])
 
   // -------- Renderers --------
-  const renderSVG = (node: FSNode | null): JSX.Element | null => {
+  const renderSVG = (node: FSNode | null): React.ReactElement | null => {
     if (!node) return null
     const isSelected = node.id === selectedId
     const isMatch = searchMatches.has(node.id)
@@ -280,7 +280,7 @@ export default function FileSystemExplorerPage() {
             y1={node.y}
             x2={c.x}
             y2={c.y}
-            stroke="#e5e7eb"
+            stroke="hsl(var(--border))"
             strokeWidth="2"
           />
         ))}
@@ -288,7 +288,7 @@ export default function FileSystemExplorerPage() {
         {node.children?.map((c) => renderSVG(c))}
 
         {/* Node glyph (emoji so it positions correctly inside SVG) */}
-        <text x={node.x} y={(node.y ?? 0) - 28} textAnchor="middle" className="text-xs" fill="#6b7280">
+        <text x={node.x} y={(node.y ?? 0) - 28} textAnchor="middle" className="text-xs select-none" fill="hsl(var(--muted-foreground))">
           {node.type === "folder" ? "📁" : "📄"}
         </text>
 
@@ -296,13 +296,13 @@ export default function FileSystemExplorerPage() {
           cx={node.x}
           cy={node.y}
           r={NODE_RADIUS}
-          fill={isSelected ? "#6366f1" : isMatch ? "#f59e0b" : node.type === "folder" ? "#ffffff" : "#f8fafc"}
-          stroke={isSelected ? "#4f46e5" : isMatch ? "#d97706" : "#6b7280"}
+          fill={isSelected ? "#6366f1" : isMatch ? "#f59e0b" : node.type === "folder" ? "hsl(var(--card))" : "hsl(var(--muted))"}
+          stroke={isSelected ? "#4f46e5" : isMatch ? "#d97706" : "hsl(var(--muted-foreground))"}
           strokeWidth="2"
           className="transition-all duration-300 cursor-pointer"
           onClick={() => setSelectedId(node.id)}
         />
-        <text x={node.x} y={(node.y ?? 0) + 34} textAnchor="middle" className="text-xs" fill="#374151">
+        <text x={node.x} y={(node.y ?? 0) + 34} textAnchor="middle" className="text-xs font-medium select-none" fill="hsl(var(--foreground))">
           {node.name}
         </text>
       </g>
@@ -336,7 +336,7 @@ export default function FileSystemExplorerPage() {
           ) : (
             <span className="w-6" />
           )}
-          {isFolder ? <Folder className="h-4 w-4 text-blue-600" /> : <FileIcon className="h-4 w-4 text-slate-600" />}
+          {isFolder ? <Folder className="h-4 w-4 text-blue-500" /> : <FileIcon className="h-4 w-4 text-muted-foreground" />}
           <span className="truncate ml-1" title={node.name}>
             {node.name}
           </span>

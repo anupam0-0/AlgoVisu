@@ -18,15 +18,13 @@ import {
   SkipBack,
   SkipForward,
   RotateCcw,
-  Settings,
   Clock,
   Zap,
+  Sparkles,
+  ListOrdered,
 } from "lucide-react";
 import type { ReactNode } from "react";
-import Header from "../components/header";
-import { FaGithub } from "react-icons/fa";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../components/ui/tabs";
-
 
 interface VisualizerLayoutProps {
   title: string;
@@ -75,17 +73,16 @@ export function VisualizerLayout({
   const getDifficultyColor = (diff: string) => {
     switch (diff) {
       case "Beginner":
-        return "bg-green-100 text-green-800 border-green-200";
+        return "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/30";
       case "Intermediate":
-        return "bg-yellow-100 text-yellow-800 border-yellow-200";
+        return "bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/30";
       case "Advanced":
-        return "bg-red-100 text-red-800 border-red-200";
+        return "bg-rose-500/10 text-rose-700 dark:text-rose-300 border-rose-500/30";
       default:
-        return "bg-gray-100 text-gray-800 border-gray-200";
+        return "bg-muted text-muted-foreground border-border";
     }
   };
 
-  // ✅ NEW: Check if algorithm controls should be shown
   const hasAlgorithmControls = !!(
     onPlay &&
     onPause &&
@@ -97,120 +94,106 @@ export function VisualizerLayout({
     totalSteps > 0 ? (currentStep / totalSteps) * 100 : 0;
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      {/* Enhanced Header */}
-      <header className="py-4 mb-4 backdrop-blur-md z-50 shadow-sm bg-green-400">
-        <div className="container mx-auto px-4 py-4 max-w-[95rem]">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-10">
-              <Button
-                variant="ghost"
-                size="sm"
-                asChild
-                className="hover:bg-orange-50 hover:scale-120 hover:text-primary "
-              >
-                <Link href="/visualizers">
-                  <ArrowLeft strokeWidth="2px" size="30" className="h-6 w-6 " />
-                </Link>
-              </Button>
-
-              <div>
-                <div className="flex gap-4">
-                  <h1 className="text-xl font-bold text-foreground">{title}</h1>
-                  {/* <Badge
-                    className={`text-xs border ${getDifficultyColor(
-                      difficulty
-                    )}`}
-                  >
-                    {difficulty}
-                  </Badge> */}
-                </div>
-                <div className="flex items-center gap-2 mt-1">
-                  <span className="text-sm text-primary">{description}</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-4">
-              <div className="relative -top-1 h-12 w-40 rounded-xl bg-black dark:bg-white">
-                <Link
-                  href="https://github.com/darknight08zz/AlgoVisu"
-                  className="absolute inset-0 border-2 bg-white dark:bg-black dark:text-white dark:border-white border-black hover:-top-1 hover:-left-0.5 rounded-xl flex h-full w-full items-center justify-center z-50 transition-all"
+    <div className="min-h-[calc(100vh-3.5rem)] bg-background text-foreground">
+      <div className="container mx-auto px-4 lg:px-6 py-4 max-w-[90rem] pb-8">
+        {/* Page Header */}
+        <div className="mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-border">
+          <div className="flex items-start gap-3">
+            <Button
+              variant="outline"
+              size="icon"
+              asChild
+              className="h-8 w-8 shrink-0 rounded-md border-border bg-background hover:bg-accent"
+              title="Back to All Visualizers"
+            >
+              <Link href="/visualizers">
+                <ArrowLeft className="h-4 w-4" />
+              </Link>
+            </Button>
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
+                  {title}
+                </h1>
+                <Badge
+                  variant="outline"
+                  className={`text-xs font-medium border ${getDifficultyColor(
+                    difficulty
+                  )}`}
                 >
-                  <FaGithub className="h-6 w-6 mr-4" />
-                  <span className="font-semibold">Contribute</span>
-                </Link>
+                  {difficulty}
+                </Badge>
               </div>
-
+              <p className="text-xs sm:text-sm text-muted-foreground mt-0.5 max-w-3xl">
+                {description}
+              </p>
             </div>
           </div>
         </div>
-      </header>
 
-      <div className="container mx-auto px-4 py-8 max-w-[85rem] pb-16 ">
-        <div className="grid lg:grid-cols-4 gap-6 ">
+        <div className="grid lg:grid-cols-4 gap-4 items-start">
           {/* Main Visualization Area */}
-          <div className="lg:col-span-3 ">
+          <div className="lg:col-span-3 min-w-0">
             <Tabs defaultValue={defaultTab} className="w-full">
               {concepts && (
-                <TabsList className="grid w-full grid-cols-2 max-w-[400px] mb-6">
-                  <TabsTrigger value="visualize" className="text-sm font-semibold">Visualization</TabsTrigger>
-                  <TabsTrigger value="concepts" className="text-sm font-semibold">Learn Concepts</TabsTrigger>
+                <TabsList className="grid w-full grid-cols-2 max-w-[320px] mb-4 bg-muted p-1 rounded-md">
+                  <TabsTrigger value="visualize" className="text-xs font-medium rounded-sm">
+                    Visualization
+                  </TabsTrigger>
+                  <TabsTrigger value="concepts" className="text-xs font-medium rounded-sm">
+                    Learn Concepts
+                  </TabsTrigger>
                 </TabsList>
               )}
 
-              <TabsContent value="visualize" className="mt-0 space-y-6">
-                {/* Enhanced Visualization Card */}
-                <Card className="shadow-lg bg-[#C2C9FF] backdrop-blur-sm border-2 border-primary rounded">
-                  <CardContent className="p-0 ">
-                    {/* Progress Bar — only show if steps exist AND algorithm controls are active */}
+              <TabsContent value="visualize" className="mt-0 space-y-4">
+                {/* Visualization Canvas Card */}
+                <Card className="shadow-none bg-card text-card-foreground border border-border rounded-lg overflow-hidden">
+                  <CardContent className="p-0">
                     {hasAlgorithmControls && totalSteps > 0 && (
-                      <div className="px-6 pt-6 pb-2">
-                        <div className="flex items-center justify-between mb-2">
-                          <span className="text-sm font-medium text-foreground">
+                      <div className="px-4 pt-3.5 pb-2.5 border-b border-border bg-muted/30">
+                        <div className="flex items-center justify-between mb-1.5">
+                          <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
                             Progress
                           </span>
-                          <span className="text-sm font-mono text-foreground">
-                            {currentStep}/{totalSteps}
+                          <span className="text-xs font-mono text-foreground">
+                            {currentStep} / {totalSteps}
                           </span>
                         </div>
-                        <Progress value={progressPercentage} className="h-2" />
+                        <Progress value={progressPercentage} className="h-1.5" />
                       </div>
                     )}
 
-                    {/* Visualization Canvas */}
-                    <div className="py-2">
-                      <div className=" rounded p-6 min-h-[400px] flex items-center justify-center ">
-                        {children}
-                      </div>
+                    <div className="p-4 min-h-[340px] flex items-center justify-center">
+                      {children}
                     </div>
                   </CardContent>
                 </Card>
 
-                {/* ✅ Conditionally render Algorithm Controls */}
+                {/* Algorithm Controls */}
                 {hasAlgorithmControls && (
-                  <Card className="shadow-lg bg-card backdrop-blur-sm border-2 border-primary rounded">
-                    <CardHeader className="pb-4">
-                      <CardTitle className="text-lg flex items-center gap-2">
-                        <Play className="h-5 w-5 text-blue-600" />
+                  <Card className="shadow-sm bg-card text-card-foreground border border-border rounded-xl">
+                    <CardHeader className="pb-3">
+                      <CardTitle className="text-base font-semibold flex items-center gap-2">
+                        <Play className="h-4 w-4 text-primary" />
                         Algorithm Controls
                       </CardTitle>
                     </CardHeader>
                     <CardContent>
-                      <div className="flex items-center justify-center gap-3 mb-6">
+                      <div className="flex flex-wrap items-center justify-center gap-3 mb-4">
                         <Button
                           variant="outline"
                           size="sm"
                           onClick={onStepBack}
                           disabled={currentStep === 0}
-                          className="hover:bg-blue-50 disabled:opacity-50  border-2 border-primary bg-transparent"
+                          className="h-9 px-3 border-border"
                         >
                           <SkipBack className="h-4 w-4" />
                         </Button>
                         {isPlaying ? (
                           <Button
                             onClick={onPause}
-                            className="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 shadow-md"
+                            className="bg-primary hover:bg-primary/90 text-primary-foreground px-6 h-9 shadow-sm"
                           >
                             <Pause className="h-4 w-4 mr-2" />
                             Pause
@@ -218,7 +201,7 @@ export function VisualizerLayout({
                         ) : (
                           <Button
                             onClick={onPlay}
-                            className="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 shadow-md"
+                            className="bg-primary hover:bg-primary/90 text-primary-foreground px-6 h-9 shadow-sm"
                           >
                             <Play className="h-4 w-4 mr-2" />
                             Play
@@ -229,7 +212,7 @@ export function VisualizerLayout({
                           size="sm"
                           onClick={onStepForward}
                           disabled={currentStep >= totalSteps}
-                          className="hover:bg-blue-50 border-2 border-primary disabled:opacity-50"
+                          className="h-9 px-3 border-border"
                         >
                           <SkipForward className="h-4 w-4" />
                         </Button>
@@ -237,21 +220,21 @@ export function VisualizerLayout({
                           variant="outline"
                           size="sm"
                           onClick={onReset}
-                          className="hover:bg-red-50 hover:border-red-200 border-2 border-primary hover:text-red-600 bg-transparent"
+                          className="h-9 px-3 border-border hover:bg-destructive/10 hover:text-destructive hover:border-destructive/40"
                         >
                           <RotateCcw className="h-4 w-4" />
                         </Button>
                       </div>
 
-                      {/* Status Indicator */}
                       <div className="text-center">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-muted text-sm border-border border">
-                          <div
-                            className={`w-2 h-2 rounded-full ${isPlaying
-                              ? "bg-green-500 animate-pulse"
-                              : "bg-gray-400"
-                              }`}
-                          ></div>
+                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-muted text-xs font-medium text-muted-foreground border border-border">
+                          <span
+                            className={`w-2 h-2 rounded-full ${
+                              isPlaying
+                                ? "bg-emerald-500 animate-pulse"
+                                : "bg-muted-foreground/50"
+                            }`}
+                          />
                           {isPlaying ? "Running" : "Paused"}
                         </div>
                       </div>
@@ -262,7 +245,7 @@ export function VisualizerLayout({
 
               {concepts && (
                 <TabsContent value="concepts" className="mt-0">
-                  <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
+                  <div className="animate-in fade-in slide-in-from-bottom-4 duration-300">
                     {concepts}
                   </div>
                 </TabsContent>
@@ -270,42 +253,42 @@ export function VisualizerLayout({
             </Tabs>
           </div>
 
-          {/* Enhanced Sidebar */}
-          <div className="space-y-6">
+          {/* Right Inspector Panel */}
+          <div className="space-y-5 lg:sticky lg:top-20">
             {/* Complexity Analysis */}
             {complexity && (
-              <Card className="shadow-lg bg-yellow-200 backdrop-blur-sm border-2 border-primary rounded">
-                <CardHeader className="pb-4">
-                  <CardTitle className="text-lg flex items-center gap-2 text-black">
-                    <Zap className="h-5 w-5 text-yellow-600" />
+              <Card className="shadow-sm bg-card text-card-foreground border border-border rounded-xl">
+                <CardHeader className="pb-3">
+                  <CardTitle className="text-base font-semibold flex items-center gap-2">
+                    <Zap className="h-4 w-4 text-amber-500" />
                     Complexity Analysis
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="p-3 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border-2 border-blue-100">
-                    <div className="flex items-center gap-2 mb-1 ">
-                      <Clock className="h-4 w-4 text-blue-600" />
-                      <span className="text-sm font-medium text-blue-900">
+                <CardContent className="space-y-3">
+                  <div className="p-3 bg-muted/50 rounded-lg border border-border">
+                    <div className="flex items-center gap-2 mb-1.5">
+                      <Clock className="h-3.5 w-3.5 text-primary" />
+                      <span className="text-xs font-medium text-muted-foreground">
                         Time Complexity
                       </span>
                     </div>
                     <Badge
                       variant="outline"
-                      className="font-mono text-blue-700 bg-blue-50 border-blue-200"
+                      className="font-mono text-xs text-primary bg-primary/10 border-primary/25"
                     >
                       {complexity.time}
                     </Badge>
                   </div>
-                  <div className="p-3 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border-2 border-green-100">
-                    <div className="flex items-center gap-2 mb-1">
-                      <Zap className="h-4 w-4 text-green-600" />
-                      <span className="text-sm font-medium text-green-900">
+                  <div className="p-3 bg-muted/50 rounded-lg border border-border">
+                    <div className="flex items-center gap-2 mb-1.5">
+                      <Zap className="h-3.5 w-3.5 text-emerald-500" />
+                      <span className="text-xs font-medium text-muted-foreground">
                         Space Complexity
                       </span>
                     </div>
                     <Badge
                       variant="outline"
-                      className="font-mono text-green-700 bg-green-50 border-green-200"
+                      className="font-mono text-xs text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 border-emerald-500/25"
                     >
                       {complexity.space}
                     </Badge>
@@ -314,14 +297,17 @@ export function VisualizerLayout({
               </Card>
             )}
 
-            {/* Algorithm Steps — only show if controls exist */}
+            {/* Algorithm Steps */}
             {hasAlgorithmControls && (
-              <Card className="shadow-lg bg-red-200 backdrop-blur-sm border-2 border-primary rounded">
-                <CardHeader className="pb-4">
-                  <CardTitle className="text-lg text-black">Algorithm Steps</CardTitle>
+              <Card className="shadow-sm bg-card text-card-foreground border border-border rounded-xl">
+                <CardHeader className="pb-3">
+                  <CardTitle className="text-base font-semibold flex items-center gap-2">
+                    <ListOrdered className="h-4 w-4 text-primary" />
+                    Algorithm Steps
+                  </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="text-sm text-black/80 p-3 bg-white/70 rounded-lg border-2 border-white/50">
+                  <div className="text-xs text-muted-foreground p-3 bg-muted/50 rounded-lg border border-border leading-relaxed">
                     Step-by-step explanation will appear here as you progress
                     through the algorithm.
                   </div>
@@ -331,35 +317,36 @@ export function VisualizerLayout({
 
             {/* Real-world Applications */}
             {applications.length > 0 && (
-              <Card className="shadow-lg bg-sky-300 backdrop-blur-sm border-2 border-primary rounded">
-                <CardHeader className="pb-4">
-                  <CardTitle className="text-lg text-black">
+              <Card className="shadow-sm bg-card text-card-foreground border border-border rounded-xl">
+                <CardHeader className="pb-3">
+                  <CardTitle className="text-base font-semibold flex items-center gap-2">
+                    <Sparkles className="h-4 w-4 text-primary" />
                     Real-world Applications
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-4">
+                <CardContent className="space-y-3">
                   {applications.map((app, index) => (
                     <div key={index}>
-                      <div className="py-4 bg-muted/40 px-4 rounded-xl border border-border">
-                        <h4 className="font-semibold text-sm mb-2 text-blue-900">
+                      <div className="p-3.5 bg-muted/40 rounded-lg border border-border">
+                        <h4 className="font-semibold text-sm mb-1.5 text-foreground">
                           {app.title}
                         </h4>
-                        <p className="text-xs text-black/80 mb-3 leading-relaxed">
+                        <p className="text-xs text-muted-foreground mb-2.5 leading-relaxed">
                           {app.description}
                         </p>
-                        <div className="space-y-1">
+                        <div className="flex flex-wrap gap-1.5">
                           {app.examples.map((example, exIndex) => (
-                            <div
+                            <span
                               key={exIndex}
-                              className="text-xs bg-white/80 rounded-md px-3 py-1.5 border border-slate-200 text-slate-700"
+                              className="text-[11px] bg-background rounded-md px-2.5 py-1 border border-border text-foreground/85"
                             >
                               {example}
-                            </div>
+                            </span>
                           ))}
                         </div>
                       </div>
                       {index < applications.length - 1 && (
-                        <Separator className="mt-4 bg-neutral-800" />
+                        <Separator className="mt-3" />
                       )}
                     </div>
                   ))}

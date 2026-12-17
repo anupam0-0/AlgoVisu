@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { VisualizerLayout } from "../../../components/visualizer-layout"
+import { PseudocodeBlock } from "@/components/pseudocode-block"
 import { Button } from "../../../components/ui/button"
 import { Input } from "../../../components/ui/input"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "../../../components/ui/card"
@@ -374,7 +375,7 @@ export default function TrieVisualizer() {
   //
   // Render (uses snapshot for the current step)
   //
-  const renderNode = (node: TrieNode): JSX.Element => {
+  const renderNode = (node: TrieNode): React.ReactElement => {
     const isHighlighted = currentStepData.highlightedNodes.includes(node.id)
     const isPath = currentStepData.pathNodes.includes(node.id)
     const isEnd = node.isEndOfWord
@@ -588,27 +589,7 @@ export default function TrieVisualizer() {
         </Card>
 
         {/* Pseudocode */}
-        <Card>
-          <CardHeader>
-            <CardTitle>Pseudocode (Insert / Search / Delete)</CardTitle>
-          </CardHeader>
-          <div className="font-mono text-sm bg-muted p-4 rounded-md max-h-60 overflow-y-auto">
-            {pseudocode.map((line, index) => (
-              <div
-                key={index}
-                className={[
-                  "py-1 px-2 rounded",
-                  currentCodeLine === index + 1
-                    ? "bg-primary/20 border-l-4 border-primary text-primary-foreground"
-                    : "text-muted-foreground",
-                ].join(" ")}
-              >
-                <span className="text-xs text-muted-foreground/70 mr-3">{index + 1}</span>
-                {line || "\u00A0"}
-              </div>
-            ))}
-          </div>
-        </Card>
+        <PseudocodeBlock title="Pseudocode (Insert / Search / Delete)" lines={pseudocode} activeLine={currentCodeLine} />
 
         {/* Current Step */}
         {steps.length > 0 && (

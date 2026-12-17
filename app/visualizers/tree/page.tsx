@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react"
 import { VisualizerLayout } from "../../../components/visualizer-layout"
+import { PseudocodeBlock } from "@/components/pseudocode-block"
 import { Card, CardHeader, CardTitle, CardContent } from "../../../components/ui/card"
 import { Badge } from "../../../components/ui/badge"
 import { Plus, Trash2, RefreshCcw, GitBranch, Play, Square, RotateCcw } from "lucide-react"
@@ -452,8 +453,8 @@ export default function TreeVisualizerPage() {
 
     return (
       <g key={node.id}>
-        {node.left && <line x1={node.x} y1={node.y} x2={node.left.x} y2={node.left.y} stroke="#e5e7eb" strokeWidth="2" />}
-        {node.right && <line x1={node.x} y1={node.y} x2={node.right.x} y2={node.right.y} stroke="#e5e7eb" strokeWidth="2" />}
+        {node.left && <line x1={node.x} y1={node.y} x2={node.left.x} y2={node.left.y} stroke="hsl(var(--border))" strokeWidth="2" />}
+        {node.right && <line x1={node.x} y1={node.y} x2={node.right.x} y2={node.right.y} stroke="hsl(var(--border))" strokeWidth="2" />}
 
         {renderTree(node.left)}
         {renderTree(node.right)}
@@ -467,24 +468,25 @@ export default function TreeVisualizerPage() {
               : isCurrent ? "#6366f1"
                 : isVisited ? "#f59e0b"
                   : node.isVisited ? "#ef4444"
-                    : "#ffffff"
+                    : "hsl(var(--card))"
           }
           stroke={
             node.isFound ? "#16a34a"
               : isCurrent ? "#4f46e5"
                 : isVisited ? "#d97706"
                   : node.isVisited ? "#dc2626"
-                    : "#6b7280"
+                    : "hsl(var(--muted-foreground))"
           }
           strokeWidth="2"
           className="transition-all duration-300"
         />
         <text
           x={node.x}
-          y={node.y + 5}
+          y={node.y}
           textAnchor="middle"
-          className="text-sm font-bold"
-          fill={node.isFound || isCurrent || isVisited || node.isVisited ? "#ffffff" : "#374151"}
+          dominantBaseline="central"
+          className="text-sm font-semibold pointer-events-none select-none"
+          fill={node.isFound || isCurrent || isVisited || node.isVisited ? "#ffffff" : "hsl(var(--foreground))"}
         >
           {node.value}
         </text>
@@ -672,8 +674,12 @@ export default function TreeVisualizerPage() {
         </div>
 
         {/* Tree Visualization */}
-        <div className="bg-muted/10 rounded-lg p-4 min-h-[440px] overflow-auto flex justify-center">
-          <svg width={SVG_W} height={SVG_H} className="mx-auto block">
+        <div className="bg-muted/20 border border-border rounded-lg p-3 min-h-[380px] flex items-center justify-center">
+          <svg
+            viewBox={`0 0 ${SVG_W} ${SVG_H}`}
+            preserveAspectRatio="xMidYMid meet"
+            className="w-full h-auto max-w-[900px] mx-auto block"
+          >
             {positionedRoot && renderTree(positionedRoot)}
           </svg>
         </div>
@@ -692,25 +698,7 @@ export default function TreeVisualizerPage() {
 
         {/* Pseudocode and Aux Panel */}
         <div className="grid md:grid-cols-2 gap-4">
-          <Card className="h-fit">
-            <CardHeader className="pb-3">
-              <CardTitle className="flex items-center gap-2 text-lg">Pseudocode</CardTitle>
-            </CardHeader>
-            <div className="font-mono text-sm bg-muted p-4 rounded-md max-h-96 overflow-y-auto">
-              {currentPseudocode.map((line, index) => (
-                <div
-                  key={index}
-                  className={`py-1 px-2 rounded ${currentCodeLine === index + 1
-                    ? "bg-primary/20 border-l-4 border-primary text-primary-foreground"
-                    : "text-muted-foreground"
-                    }`}
-                >
-                  <span className="text-xs text-muted-foreground/70 mr-3">{index + 1}</span>
-                  {line || "\u00A0"}
-                </div>
-              ))}
-            </div>
-          </Card>
+          <PseudocodeBlock lines={currentPseudocode} activeLine={currentCodeLine} className="h-fit" />
 
           {/* Auxiliary Data Structure (Queue / Call Stack) */}
           <Card className="h-fit flex flex-col">

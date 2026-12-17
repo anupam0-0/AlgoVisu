@@ -1,6 +1,7 @@
 "use client"
 import { useState, useEffect } from "react"
 import { VisualizerLayout } from "../../../components/visualizer-layout"
+import { PseudocodeBlock } from "@/components/pseudocode-block"
 import { Button } from "../../../components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "../../../components/ui/card"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../../../components/ui/select"
@@ -464,11 +465,15 @@ export default function NavigationSystemsVisualizer() {
   const renderMap = () => {
     const step = steps[currentStep] || { visited: [], currentNode: "", pathEdges: [], distances: {} }
     return (
-      <svg viewBox="0 0 800 500" className="w-full h-auto max-w-[800px] border rounded-xl bg-gradient-to-br from-gray-50 to-gray-100 shadow-lg">
+      <svg
+        viewBox="0 0 800 500"
+        preserveAspectRatio="xMidYMid meet"
+        className="w-full h-auto max-w-[800px] border border-border rounded-lg bg-card mx-auto block"
+      >
         {/* Background grid */}
         <defs>
           <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#e5e7eb" strokeWidth="0.5" opacity="0.6" />
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="hsl(var(--border))" strokeWidth="0.75" opacity="0.6" />
           </pattern>
         </defs>
         <rect width="800" height="500" fill="url(#grid)" />
@@ -499,18 +504,33 @@ export default function NavigationSystemsVisualizer() {
                 y1={startY}
                 x2={endX}
                 y2={endY}
-                stroke={isPath ? "#10b981" : isCongested ? "#f97316" : "#94a3b8"}
-                strokeWidth={isPath ? 5 : 2.5}
+                stroke={isPath ? "#10b981" : isCongested ? "#f97316" : "hsl(var(--muted-foreground))"}
+                strokeWidth={isPath ? 4.5 : 2}
+                strokeOpacity={isPath || isCongested ? 1 : 0.6}
                 style={{ transition: "stroke 0.3s, stroke-width 0.3s" }}
               />
-              <text
-                x={(startX + endX) / 2}
-                y={(startY + endY) / 2 - 10}
-                textAnchor="middle"
-                className="text-xs font-medium fill-blue-700"
-              >
-                {actualTime}′
-              </text>
+              <g style={{ userSelect: "none" }}>
+                <rect
+                  x={(startX + endX) / 2 - 14}
+                  y={(startY + endY) / 2 - 9}
+                  width="28"
+                  height="18"
+                  rx="4"
+                  fill="hsl(var(--card))"
+                  stroke="hsl(var(--border))"
+                  strokeWidth="1"
+                />
+                <text
+                  x={(startX + endX) / 2}
+                  y={(startY + endY) / 2}
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  className="text-[11px] font-mono font-semibold"
+                  fill="hsl(var(--foreground))"
+                >
+                  {actualTime}′
+                </text>
+              </g>
               {isCongested && (
                 <text
                   x={(startX + endX) / 2}
@@ -535,8 +555,8 @@ export default function NavigationSystemsVisualizer() {
             e.startsWith(node.id + "-") || e.endsWith("-" + node.id)
           )
 
-          let fill = "#ffffff"
-          let stroke = "#64748b"
+          let fill = "hsl(var(--card))"
+          let stroke = "hsl(var(--muted-foreground))"
           let strokeWidth = "2"
           if (isPath) {
             fill = "#10b981"
@@ -560,18 +580,19 @@ export default function NavigationSystemsVisualizer() {
               <circle
                 cx={node.x}
                 cy={node.y}
-                r="28"
+                r="26"
                 fill={fill}
                 stroke={stroke}
                 strokeWidth={strokeWidth}
-                className="cursor-pointer transition-all duration-200 hover:r-32 hover:stroke-3"
+                className="cursor-pointer transition-all duration-200"
               />
               <text
                 x={node.x}
-                y={node.y + 6}
+                y={node.y}
                 textAnchor="middle"
-                className="text-sm font-bold"
-                fill={isPath || isCurrent || isStart || isTarget || isVisited ? "#fff" : "#1e293b"}
+                dominantBaseline="central"
+                className="text-sm font-semibold pointer-events-none select-none"
+                fill={isPath || isCurrent || isStart || isTarget || isVisited ? "#ffffff" : "hsl(var(--foreground))"}
               >
                 {node.label.split(" ")[0]}
               </text>
@@ -689,41 +710,23 @@ export default function NavigationSystemsVisualizer() {
       }}
       concepts={NavigationConcepts}
     >
-      <div className="w-full space-y-6">
-
-
+      <div className="w-full space-y-4">
         {/* Map */}
-        <div className="flex justify-center p-6 bg-gradient-to-b from-gray-50 to-gray-100 rounded-xl shadow-inner">
+        <div className="flex justify-center w-full">
           {renderMap()}
         </div>
 
         {/* Pseudocode */}
-        <Card className="border-0 shadow-lg">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-lg">
-              {routingMode === "fastest" ? "Traffic-Aware Dijkstra" : "Shortest-Hop BFS"}
-            </CardTitle>
-          </CardHeader>
-          <div className="font-mono text-sm bg-gray-50 p-5 rounded-lg max-h-80 overflow-y-auto border border-gray-200">
-            {(routingMode === "fastest" ? pseudocodeFastest : pseudocodeShortest).map((line, idx) => (
-              <div
-                key={idx}
-                className={`py-2 px-3 rounded-lg mb-1 transition-colors ${codeLine === idx + 1
-                  ? "bg-emerald-100 border-l-4 border-emerald-500 text-emerald-800 font-medium"
-                  : "text-gray-600 hover:bg-gray-100"
-                  }`}
-              >
-                <span className="text-xs text-gray-500 mr-4 w-6 inline-block">{idx + 1}</span>
-                {line}
-              </div>
-            ))}
-          </div>
-        </Card>
+        <PseudocodeBlock
+          title={routingMode === "fastest" ? "Traffic-Aware Dijkstra" : "Shortest-Hop BFS"}
+          lines={routingMode === "fastest" ? pseudocodeFastest : pseudocodeShortest}
+          activeLine={codeLine}
+        />
 
         {/* Controls */}
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-          <Card className="border-0 shadow-md">
-            <CardHeader><CardTitle className="text-base">Start</CardTitle></CardHeader>
+          <Card className="shadow-none">
+            <CardHeader className="pb-2"><CardTitle className="text-sm font-medium">Start</CardTitle></CardHeader>
             <CardContent>
               <Select value={start} onValueChange={setStart}>
                 <SelectTrigger><SelectValue placeholder="Select start" /></SelectTrigger>
@@ -733,8 +736,8 @@ export default function NavigationSystemsVisualizer() {
               </Select>
             </CardContent>
           </Card>
-          <Card className="border-0 shadow-md">
-            <CardHeader><CardTitle className="text-base">Destination</CardTitle></CardHeader>
+          <Card className="shadow-none">
+            <CardHeader className="pb-2"><CardTitle className="text-sm font-medium">Destination</CardTitle></CardHeader>
             <CardContent>
               <Select value={target} onValueChange={setTarget}>
                 <SelectTrigger><SelectValue placeholder="Select destination" /></SelectTrigger>
@@ -744,8 +747,8 @@ export default function NavigationSystemsVisualizer() {
               </Select>
             </CardContent>
           </Card>
-          <Card className="border-0 shadow-md">
-            <CardHeader><CardTitle className="text-base">Routing Mode</CardTitle></CardHeader>
+          <Card className="shadow-none">
+            <CardHeader className="pb-2"><CardTitle className="text-sm font-medium">Routing Mode</CardTitle></CardHeader>
             <CardContent>
               <Select value={routingMode} onValueChange={(v) => setRoutingMode(v as any)}>
                 <SelectTrigger><SelectValue placeholder="Select mode" /></SelectTrigger>
@@ -756,9 +759,9 @@ export default function NavigationSystemsVisualizer() {
               </Select>
             </CardContent>
           </Card>
-          <Card className="border-0 shadow-md">
-            <CardHeader><CardTitle className="text-base">Traffic</CardTitle></CardHeader>
-            <CardContent className="flex items-center gap-3">
+          <Card className="shadow-none">
+            <CardHeader className="pb-2"><CardTitle className="text-sm font-medium">Traffic</CardTitle></CardHeader>
+            <CardContent className="flex items-center gap-3 pt-1">
               <Switch checked={trafficEnabled} onCheckedChange={setTrafficEnabled} />
               <Label className="text-sm">Rush Hour</Label>
             </CardContent>
@@ -767,8 +770,8 @@ export default function NavigationSystemsVisualizer() {
 
         {/* Graph Editing */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <Card className="border-0 shadow-md">
-            <CardHeader><CardTitle>Add Location</CardTitle></CardHeader>
+          <Card className="shadow-none">
+            <CardHeader className="pb-3"><CardTitle className="text-base">Add Location</CardTitle></CardHeader>
             <CardContent className="space-y-3">
               <Input
                 placeholder="Location name (e.g., Park)"
@@ -789,14 +792,14 @@ export default function NavigationSystemsVisualizer() {
                   onChange={e => setNewLocationY(e.target.value)}
                 />
               </div>
-              <Button onClick={handleAddLocation} className="w-full bg-emerald-600 hover:bg-emerald-700">
+              <Button onClick={handleAddLocation} className="w-full">
                 Add New Location
               </Button>
             </CardContent>
           </Card>
 
-          <Card className="border-0 shadow-md">
-            <CardHeader><CardTitle>Add Road</CardTitle></CardHeader>
+          <Card className="shadow-none">
+            <CardHeader className="pb-3"><CardTitle className="text-base">Add Road</CardTitle></CardHeader>
             <CardContent className="space-y-3">
               <Select value={fromNode} onValueChange={setFromNode}>
                 <SelectTrigger><SelectValue placeholder="From location" /></SelectTrigger>
@@ -826,7 +829,7 @@ export default function NavigationSystemsVisualizer() {
                   min="0"
                 />
               </div>
-              <Button onClick={handleAddRoad} className="w-full bg-emerald-600 hover:bg-emerald-700" disabled={!fromNode || !toNode}>
+              <Button onClick={handleAddRoad} className="w-full" disabled={!fromNode || !toNode}>
                 Add Road
               </Button>
             </CardContent>
@@ -834,8 +837,8 @@ export default function NavigationSystemsVisualizer() {
         </div>
 
         {/* Delete Location */}
-        <Card className="border-0 shadow-md">
-          <CardHeader><CardTitle>Delete Location</CardTitle></CardHeader>
+        <Card className="shadow-none">
+          <CardHeader className="pb-3"><CardTitle className="text-base">Delete Location</CardTitle></CardHeader>
           <CardContent>
             <Select onValueChange={handleDeleteLocation}>
               <SelectTrigger><SelectValue placeholder="Select location to delete" /></SelectTrigger>
@@ -852,16 +855,16 @@ export default function NavigationSystemsVisualizer() {
 
         {/* Error Alert */}
         {error && (
-          <Alert variant="destructive" className="border-red-200 bg-red-50">
-            <AlertDescription className="text-red-800">{error}</AlertDescription>
+          <Alert variant="destructive">
+            <AlertDescription>{error}</AlertDescription>
           </Alert>
         )}
 
         {/* Run Navigation */}
-        <Card className="border-0 shadow-lg">
-          <CardHeader><CardTitle>Run Navigation</CardTitle></CardHeader>
+        <Card className="shadow-none">
+          <CardHeader className="pb-3"><CardTitle className="text-base">Run Navigation</CardTitle></CardHeader>
           <CardContent className="flex flex-wrap gap-2">
-            <Button onClick={play} className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white py-3 text-lg font-medium">
+            <Button onClick={play} className="flex-1">
               Find Route
             </Button>
             <Button variant="outline" onClick={stepBack} disabled={currentStep === 0}>Step Back</Button>
@@ -873,10 +876,10 @@ export default function NavigationSystemsVisualizer() {
 
         {/* Current Step Info */}
         {steps.length > 0 && (
-          <Card className="border-0 shadow-md">
-            <CardHeader><CardTitle>Navigation Step</CardTitle></CardHeader>
+          <Card className="shadow-none">
+            <CardHeader className="pb-3"><CardTitle className="text-base">Navigation Step</CardTitle></CardHeader>
             <CardContent>
-              <div className="text-sm p-4 bg-emerald-50 rounded-lg border border-emerald-200 whitespace-pre-line text-emerald-900">
+              <div className="text-sm p-3.5 bg-muted/40 rounded-md border border-border whitespace-pre-line text-foreground">
                 {steps[currentStep]?.description || "Ready"}
               </div>
             </CardContent>
@@ -884,12 +887,12 @@ export default function NavigationSystemsVisualizer() {
         )}
 
         {/* Legend */}
-        <Card className="border-0 shadow-md">
-          <CardHeader><CardTitle>Legend</CardTitle></CardHeader>
+        <Card className="shadow-none">
+          <CardHeader className="pb-3"><CardTitle className="text-base">Legend</CardTitle></CardHeader>
           <CardContent>
             <div className="flex flex-wrap gap-5 text-sm">
               <div className="flex items-center gap-2">
-                <div className="w-5 h-5 bg-white border-2 border-slate-400 rounded-full"></div>
+                <div className="w-5 h-5 bg-card border-2 border-muted-foreground rounded-full"></div>
                 <span>Normal Location</span>
               </div>
               <div className="flex items-center gap-2">

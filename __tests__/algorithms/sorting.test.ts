@@ -1,4 +1,5 @@
 
+import { describe, expect, test } from 'bun:test';
 import { bubbleSort, selectionSort, insertionSort, mergeSort, quickSort, heapSort, SortElement } from '../../lib/algorithms/sorting';
 
 describe('Sorting Algorithms', () => {
@@ -56,17 +57,43 @@ describe('Sorting Algorithms', () => {
         verifySorted(finalState);
     });
 
-    test('Sorting handles already sorted array', () => {
+    test('All sorting algorithms handle already sorted arrays', () => {
         const input = createArray([1, 2, 3, 4, 5]);
-        const steps = bubbleSort(input);
-        const finalState = steps[steps.length - 1].array;
-        verifySorted(finalState);
+        for (const sortFn of [bubbleSort, selectionSort, insertionSort, mergeSort, quickSort, heapSort]) {
+            const steps = sortFn(input);
+            const finalState = steps[steps.length - 1].array;
+            verifySorted(finalState);
+            expect(finalState.map(e => e.value)).toEqual([1, 2, 3, 4, 5]);
+        }
     });
 
-    test('Sorting handles reverse sorted array', () => {
+    test('All sorting algorithms handle reverse sorted arrays', () => {
         const input = createArray([5, 4, 3, 2, 1]);
-        const steps = bubbleSort(input);
-        const finalState = steps[steps.length - 1].array;
-        verifySorted(finalState);
+        for (const sortFn of [bubbleSort, selectionSort, insertionSort, mergeSort, quickSort, heapSort]) {
+            const steps = sortFn(input);
+            const finalState = steps[steps.length - 1].array;
+            verifySorted(finalState);
+            expect(finalState.map(e => e.value)).toEqual([1, 2, 3, 4, 5]);
+        }
+    });
+
+    test('All sorting algorithms handle empty arrays safely', () => {
+        for (const sortFn of [bubbleSort, selectionSort, insertionSort, mergeSort, quickSort, heapSort]) {
+            const steps = sortFn([]);
+            expect(steps.length).toBeGreaterThan(0);
+            expect(steps[steps.length - 1].array).toEqual([]);
+        }
+    });
+
+    test('All sorting algorithms handle single-element, duplicate, and negative values', () => {
+        const cases = [[42], [3, 1, 2, 3, 1], [-5, 0, -10, 7, 3]];
+        for (const values of cases) {
+            for (const sortFn of [bubbleSort, selectionSort, insertionSort, mergeSort, quickSort, heapSort]) {
+                const steps = sortFn(createArray(values));
+                const finalState = steps[steps.length - 1].array;
+                verifySorted(finalState);
+                expect(finalState.map(e => e.value)).toEqual([...values].sort((a, b) => a - b));
+            }
+        }
     });
 });

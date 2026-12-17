@@ -308,9 +308,9 @@ export default function NQueensVisualizer() {
                 {/* Status */}
                 <div className="text-center h-8 my-2">
                     {activeStep ? (
-                        <span className={`text-lg font-medium px-4 py-1 rounded-full ${activeStep.status === 'solution' ? 'bg-green-100 text-green-800' :
-                            activeStep.status === 'unsafe' ? 'bg-red-100 text-red-800' :
-                                'bg-slate-100'
+                        <span className={`text-lg font-medium px-4 py-1 rounded-full ${activeStep.status === 'solution' ? 'bg-green-500/15 text-green-700 dark:text-green-300' :
+                            activeStep.status === 'unsafe' ? 'bg-red-500/15 text-red-700 dark:text-red-300' :
+                                'bg-muted text-foreground'
                             }`}>
                             {activeStep.description}
                         </span>
@@ -332,7 +332,7 @@ export default function NQueensVisualizer() {
                                         <span className="text-muted-foreground text-sm italic">Empty</span>
                                     ) : (
                                         activeStep.callStack.map((frame, i) => (
-                                            <div key={i} className={`px-2 py-1 text-xs md:text-sm border rounded-md font-mono ${i === activeStep.callStack.length - 1 ? 'bg-purple-200 text-purple-900 border-purple-400 font-bold -translate-y-1 transition-transform' : 'bg-slate-100 text-slate-700 border-slate-300'}`}>
+                                            <div key={i} className={`px-2 py-1 text-xs md:text-sm border rounded-md font-mono ${i === activeStep.callStack.length - 1 ? 'bg-purple-500/20 text-purple-700 dark:text-purple-200 border-purple-400 font-bold -translate-y-1 transition-transform' : 'bg-muted text-muted-foreground border-border'}`}>
                                                 row:{frame.row},col:{frame.col}
                                             </div>
                                         ))
@@ -345,7 +345,7 @@ export default function NQueensVisualizer() {
 
                 {/* Board */}
                 <div
-                    className="relative border-4 border-slate-800 rounded-lg shadow-2xl bg-white p-1"
+                    className="relative border-4 border-border rounded-lg shadow-2xl bg-card p-1"
                     style={{
                         display: 'grid',
                         gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))`,

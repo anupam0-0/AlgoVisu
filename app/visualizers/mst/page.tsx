@@ -1,6 +1,7 @@
 "use client"
 import { useState, useEffect, useRef } from "react"
 import { VisualizerLayout } from "../../../components/visualizer-layout"
+import { PseudocodeBlock } from "@/components/pseudocode-block"
 import { Button } from "../../../components/ui/button"
 import { Input } from "../../../components/ui/input"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "../../../components/ui/card"
@@ -512,7 +513,8 @@ export default function MSTVisualizerPage() {
       <svg
         ref={svgRef}
         viewBox="0 0 600 300"
-        className="w-full h-auto max-w-[600px] border rounded-lg bg-white"
+        preserveAspectRatio="xMidYMid meet"
+        className="w-full h-auto max-w-[720px] border border-border rounded-lg bg-card mx-auto block"
         onMouseMove={handleMouseMove}
         onMouseUp={handleMouseUp}
       >
@@ -544,19 +546,32 @@ export default function MSTVisualizerPage() {
                 y1={startY}
                 x2={endX}
                 y2={endY}
-                stroke={isInMST ? "#22c55e" : isCandidate ? "#6366f1" : "#e5e7eb"}
-                strokeWidth={isInMST ? "4" : isCandidate ? "3" : "2"}
+                stroke={isInMST ? "#22c55e" : isCandidate ? "#6366f1" : "hsl(var(--border))"}
+                strokeWidth={isInMST ? "3.5" : isCandidate ? "3" : "2"}
                 style={{ transition: "stroke 0.3s, stroke-width 0.3s" }}
               />
-              <text
-                x={(startX + endX) / 2 + 10 * -normY}
-                y={(startY + endY) / 2 + 10 * normX}
-                textAnchor="middle"
-                className="text-xs font-bold fill-blue-600"
-                style={{ userSelect: "none" }}
-              >
-                {edge.weight}
-              </text>
+              <g style={{ userSelect: "none" }}>
+                <rect
+                  x={(startX + endX) / 2 + 12 * -normY - 12}
+                  y={(startY + endY) / 2 + 12 * normX - 9}
+                  width="24"
+                  height="18"
+                  rx="4"
+                  fill="hsl(var(--card))"
+                  stroke="hsl(var(--border))"
+                  strokeWidth="1"
+                />
+                <text
+                  x={(startX + endX) / 2 + 12 * -normY}
+                  y={(startY + endY) / 2 + 12 * normX}
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  className="text-[11px] font-mono font-semibold"
+                  fill="hsl(var(--foreground))"
+                >
+                  {edge.weight}
+                </text>
+              </g>
             </g>
           )
         })}
@@ -573,8 +588,8 @@ export default function MSTVisualizerPage() {
                 cx={node.x}
                 cy={node.y}
                 r="20"
-                fill={isInMST ? "#22c55e" : isCurrent ? "#6366f1" : isVisited ? "#f59e0b" : "#ffffff"}
-                stroke={isInMST ? "#16a34a" : isCurrent ? "#4f46e5" : isVisited ? "#d97706" : "#6b7280"}
+                fill={isInMST ? "#22c55e" : isCurrent ? "#6366f1" : isVisited ? "#f59e0b" : "hsl(var(--card))"}
+                stroke={isInMST ? "#16a34a" : isCurrent ? "#4f46e5" : isVisited ? "#d97706" : "hsl(var(--muted-foreground))"}
                 strokeWidth="2"
                 className="cursor-move"
                 onMouseDown={(e) => handleMouseDown(node.id, e)}
@@ -582,10 +597,11 @@ export default function MSTVisualizerPage() {
               />
               <text
                 x={node.x}
-                y={node.y + 5}
+                y={node.y}
                 textAnchor="middle"
-                className="text-sm font-bold pointer-events-none"
-                fill={isInMST || isCurrent || isVisited ? "#ffffff" : "#374151"}
+                dominantBaseline="central"
+                className="text-sm font-semibold pointer-events-none select-none"
+                fill={isInMST || isCurrent || isVisited ? "#ffffff" : "hsl(var(--foreground))"}
               >
                 {node.label}
               </text>
@@ -819,25 +835,7 @@ export default function MSTVisualizerPage() {
 
         {/* Pseudocode and Aux Panel */}
         <div className="grid md:grid-cols-2 gap-4">
-          <Card className="h-fit">
-            <CardHeader className="pb-3">
-              <CardTitle className="flex items-center gap-2 text-lg">Pseudocode</CardTitle>
-            </CardHeader>
-            <div className="font-mono text-sm bg-muted p-4 rounded-md max-h-96 overflow-y-auto">
-              {currentPseudocode.map((line, index) => (
-                <div
-                  key={index}
-                  className={`py-1 px-2 rounded ${currentCodeLine === index + 1
-                    ? "bg-primary/20 border-l-4 border-primary text-primary-foreground"
-                    : "text-muted-foreground"
-                    }`}
-                >
-                  <span className="text-xs text-muted-foreground/70 mr-3">{index + 1}</span>
-                  {line || "\u00A0"}
-                </div>
-              ))}
-            </div>
-          </Card>
+          <PseudocodeBlock lines={currentPseudocode} activeLine={currentCodeLine} className="h-fit" />
 
           {/* Auxiliary Data Structure (Min-PQ / Disjoint Sets) */}
           <Card className="h-fit flex flex-col md:col-span-2 lg:col-span-1 border-primary/20">
@@ -898,7 +896,7 @@ export default function MSTVisualizerPage() {
                       ) : (
                         Object.entries(mstSteps[currentStep].disjointSets!).map(([root, members], idx) => (
                           <div key={root} className="flex flex-col border border-border rounded-md shadow-sm bg-background overflow-hidden flex-1 min-w-[80px]">
-                            <div className="bg-slate-100 px-2 text-[10px] font-bold text-center border-b">Root: {root}</div>
+                            <div className="bg-muted px-2 text-[10px] font-bold text-center border-b border-border">Root: {root}</div>
                             <div className="p-1.5 flex gap-1 flex-wrap justify-center">
                               {members.map(member => (
                                 <span key={member} className={`w-5 h-5 flex items-center justify-center text-[10px] font-bold rounded-full text-white ${member === root ? 'bg-indigo-600' : 'bg-indigo-400'}`}>
@@ -1131,9 +1129,9 @@ export default function MSTVisualizerPage() {
                   <div className="text-sm font-medium mb-2 text-muted-foreground">Disjoint Sets (Union-Find):</div>
                   <div className="flex gap-2 flex-wrap min-h-[40px] p-2 bg-muted/30 rounded-md border">
                     {Object.entries(mstSteps[currentStep].disjointSets!).map(([root, members], index) => (
-                      <div key={index} className="flex flex-col border rounded-md overflow-hidden text-xs">
-                        <div className="bg-slate-200 text-slate-800 font-bold px-2 py-1 text-center border-b">Set {root}</div>
-                        <div className="bg-slate-50 px-2 py-1">{members.join(", ")}</div>
+                      <div key={index} className="flex flex-col border border-border rounded-md overflow-hidden text-xs">
+                        <div className="bg-muted text-foreground font-bold px-2 py-1 text-center border-b border-border">Set {root}</div>
+                        <div className="bg-card px-2 py-1">{members.join(", ")}</div>
                       </div>
                     ))}
                   </div>
@@ -1163,7 +1161,7 @@ export default function MSTVisualizerPage() {
           <CardContent>
             <div className="flex flex-wrap gap-4 text-sm">
               <div className="flex items-center gap-2">
-                <div className="w-4 h-4 bg-white border-2 border-gray-400 rounded-full"></div>
+                <div className="w-4 h-4 bg-card border-2 border-muted-foreground rounded-full"></div>
                 <span>Not in MST</span>
               </div>
               <div className="flex items-center gap-2">

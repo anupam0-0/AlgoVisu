@@ -370,7 +370,7 @@ export default function PathfindingVisualizer() {
                     if (type === 'start') el.className = "w-full h-full bg-green-500"
                     else if (type === 'target') el.className = "w-full h-full bg-red-500"
                     else if (type === 'wall') el.className = "w-full h-full bg-slate-800"
-                    else el.className = "w-full h-full border-[0.5px] border-slate-200 bg-white"
+                    else el.className = "w-full h-full border-[0.5px] border-border bg-card"
                 }
 
                 row.push(node)
@@ -409,7 +409,7 @@ export default function PathfindingVisualizer() {
                     const isTarget = r === targetNodePos.row && c === targetNodePos.col
                     if (isStart) el.className = "w-full h-full bg-green-500"
                     else if (isTarget) el.className = "w-full h-full bg-red-500"
-                    else el.className = "w-full h-full border-[0.5px] border-slate-200 bg-white"
+                    else el.className = "w-full h-full border-[0.5px] border-border bg-card"
                 }
             }
         }
@@ -422,7 +422,7 @@ export default function PathfindingVisualizer() {
         if (type === "start") return "bg-green-500"
         if (type === "target") return "bg-red-500"
         if (type === "wall") return "bg-slate-800"
-        return "border-[0.5px] border-slate-200 bg-white"
+        return "border-[0.5px] border-border bg-card"
     }
 
     const PathfindingConcepts = (
@@ -632,7 +632,7 @@ export default function PathfindingVisualizer() {
                 {/* The Grid */}
                 <div className="flex justify-center overflow-auto p-4 border rounded-lg bg-muted/10">
                     <div
-                        className="relative border-2 border-slate-900 bg-slate-100 shadow-xl overflow-hidden touch-none select-none"
+                        className="relative border-2 border-border bg-muted shadow-xl overflow-hidden touch-none select-none"
                         style={{
                             display: 'grid',
                             gridTemplateColumns: `repeat(${COLS}, minmax(0, 1fr))`,

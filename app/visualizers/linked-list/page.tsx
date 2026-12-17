@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useMemo } from "react"
 import { VisualizerLayout } from "../../../components/visualizer-layout"
+import { PseudocodeBlock } from "@/components/pseudocode-block"
 import { Button } from "../../../components/ui/button"
 import { Input } from "../../../components/ui/input"
 import { Card, CardContent, CardHeader, CardTitle } from "../../../components/ui/card"
@@ -792,7 +793,7 @@ export default function LinkedListVisualizerPage() {
               {/* Circular curved bridge */}
               {listType === "circular" && renderNodes.length > 1 && (
                 <svg
-                  className="absolute w-full h-20 -bottom-6 text-accent -z-10"
+                  className="absolute w-full h-20 -bottom-6 text-muted-foreground -z-10"
                   viewBox="0 0 100 40"
                   preserveAspectRatio="none"
                 >
@@ -810,28 +811,7 @@ export default function LinkedListVisualizerPage() {
         </div>
 
         {/* Pseudocode Panel */}
-        <Card className="h-fit">
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-lg">Pseudocode</CardTitle>
-          </CardHeader>
-          <div className="font-mono text-sm bg-muted p-4 rounded-md max-h-96 overflow-y-auto">
-            {currentPseudocode.map((line, index) => (
-              <div
-                key={index}
-                className={`
-                  py-1 px-2 rounded
-                  ${currentCodeLine === index + 1
-                    ? "bg-primary/20 border-l-4 border-primary text-primary-foreground"
-                    : "text-muted-foreground"
-                  }
-                `}
-              >
-                <span className="text-xs text-muted-foreground/70 mr-3">{index + 1}</span>
-                {line || "\u00A0"}
-              </div>
-            ))}
-          </div>
-        </Card>
+        <PseudocodeBlock lines={currentPseudocode} activeLine={currentCodeLine} />
 
         {/* Controls */}
         <div className="grid md:grid-cols-3 gap-4">

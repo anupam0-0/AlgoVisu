@@ -339,7 +339,7 @@ export default function PerformanceBenchmark() {
                                                 <YAxis tickFormatter={formatNumber} />
                                                 <Tooltip
                                                     formatter={(val: number) => [val + ' ms', 'Time']}
-                                                    labelFormatter={(v) => v.charAt(0).toUpperCase() + v.slice(1) + ' Sort'}
+                                                    labelFormatter={(v) => String(v).charAt(0).toUpperCase() + String(v).slice(1) + ' Sort'}
                                                 />
                                                 <Bar dataKey="timeMs" radius={[4, 4, 0, 0]}>
                                                     {results.map((entry, index) => (
@@ -370,7 +370,7 @@ export default function PerformanceBenchmark() {
                                                 <YAxis tickFormatter={formatNumber} />
                                                 <Tooltip
                                                     formatter={(val: number) => [val.toLocaleString(), 'Comparisons']}
-                                                    labelFormatter={(v) => v.charAt(0).toUpperCase() + v.slice(1) + ' Sort'}
+                                                    labelFormatter={(v) => String(v).charAt(0).toUpperCase() + String(v).slice(1) + ' Sort'}
                                                 />
                                                 <Bar dataKey="comparisons" radius={[4, 4, 0, 0]}>
                                                     {results.map((entry, index) => (
@@ -401,7 +401,7 @@ export default function PerformanceBenchmark() {
                                                 <YAxis tickFormatter={formatNumber} />
                                                 <Tooltip
                                                     formatter={(val: number) => [val.toLocaleString(), 'Swaps']}
-                                                    labelFormatter={(v) => v.charAt(0).toUpperCase() + v.slice(1) + ' Sort'}
+                                                    labelFormatter={(v) => String(v).charAt(0).toUpperCase() + String(v).slice(1) + ' Sort'}
                                                 />
                                                 <Bar dataKey="swaps" radius={[4, 4, 0, 0]}>
                                                     {results.map((entry, index) => (

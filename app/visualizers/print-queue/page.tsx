@@ -215,11 +215,11 @@ export default function PrintQueueVisualizerPage() {
             <div className="relative">
               <div
                 className={`w-20 h-20 rounded-lg flex items-center justify-center border-2 ${printer1Status === "printing"
-                  ? "border-blue-500 bg-blue-50 animate-pulse"
-                  : "border-gray-300 bg-gray-100"
+                  ? "border-blue-500 bg-blue-500/15 animate-pulse"
+                  : "border-border bg-muted"
                   }`}
               >
-                <Printer className="h-8 w-8 text-gray-700" />
+                <Printer className="h-8 w-8 text-foreground/80" />
               </div>
               <Badge
                 variant={printer1Status === "idle" ? "outline" : "default"}
@@ -235,11 +235,11 @@ export default function PrintQueueVisualizerPage() {
             <div className="relative">
               <div
                 className={`w-20 h-20 rounded-lg flex items-center justify-center border-2 ${printer2Status === "printing"
-                  ? "border-green-500 bg-green-50 animate-pulse"
-                  : "border-gray-300 bg-gray-100"
+                  ? "border-green-500 bg-green-500/15 animate-pulse"
+                  : "border-border bg-muted"
                   }`}
               >
-                <Printer className="h-8 w-8 text-gray-700" />
+                <Printer className="h-8 w-8 text-foreground/80" />
               </div>
               <Badge
                 variant={printer2Status === "idle" ? "outline" : "default"}

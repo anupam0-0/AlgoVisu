@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { VisualizerLayout } from "../../../components/visualizer-layout"
+import { PseudocodeBlock } from "@/components/pseudocode-block"
 import { Button } from "../../../components/ui/button"
 import { Input } from "../../../components/ui/input"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "../../../components/ui/card"
@@ -505,25 +506,7 @@ export default function HashTableVisualizer() {
         </Card>
 
         {/* Pseudocode */}
-        <Card>
-          <CardHeader>
-            <CardTitle>Pseudocode (w3schools Style)</CardTitle>
-          </CardHeader>
-          <div className="font-mono text-sm bg-muted p-4 rounded-md max-h-60 overflow-y-auto">
-            {pseudocode.map((line, index) => (
-              <div
-                key={index}
-                className={`py-1 px-2 rounded ${currentCodeLine === index + 1
-                  ? "bg-primary/20 border-l-4 border-primary text-primary-foreground"
-                  : "text-muted-foreground"
-                  }`}
-              >
-                <span className="text-xs text-muted-foreground/70 mr-3">{index + 1}</span>
-                {line || "\u00A0"}
-              </div>
-            ))}
-          </div>
-        </Card>
+        <PseudocodeBlock lines={pseudocode} activeLine={currentCodeLine} />
 
         {/* Current Step */}
         {steps.length > 0 && (

@@ -266,7 +266,7 @@ export default function LeaderboardPage() {
   }
 
   // Render helpers
-  const renderNode = (node: AVLNode | null): JSX.Element | null => {
+  const renderNode = (node: AVLNode | null): React.ReactElement | null => {
     if (!node) return null
     return (
       <motion.div
@@ -504,7 +504,7 @@ export default function LeaderboardPage() {
           <Card className="md:col-span-2">
             <CardHeader className="pb-2">
               <CardTitle className="text-lg">Top-N</CardTitle>
-              <CardDescription className="text-black">
+              <CardDescription>
                 Show the best performing players at a glance.
               </CardDescription>
             </CardHeader>
@@ -545,7 +545,7 @@ export default function LeaderboardPage() {
         <Card>
           <CardHeader>
             <CardTitle>AVL Tree Diagram</CardTitle>
-            <CardDescription className="text-black">
+            <CardDescription>
               Players are arranged so that higher scores appear toward the left. The canvas below is scrollable for larger datasets.
             </CardDescription>
           </CardHeader>

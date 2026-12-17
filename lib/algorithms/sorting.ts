@@ -29,6 +29,11 @@ export const bubbleSort = (arr: SortElement[]): SortStep[] => {
   const array = copy(arr)
   let comparisons = 0, swaps = 0
 
+  if (array.length === 0) {
+    steps.push({ array: [], description: "Sorting complete!", comparisons, swaps, codeLine: -1 })
+    return steps
+  }
+
   for (let i = 0; i < array.length - 1; i++) {
     for (let j = 0; j < array.length - i - 1; j++) {
       comparisons++
@@ -52,6 +57,11 @@ export const selectionSort = (arr: SortElement[]): SortStep[] => {
   const steps: SortStep[] = []
   const array = copy(arr)
   let comparisons = 0, swaps = 0
+
+  if (array.length === 0) {
+    steps.push({ array: [], description: "Sorting complete!", comparisons, swaps, codeLine: -1 })
+    return steps
+  }
 
   for (let i = 0; i < array.length - 1; i++) {
     let minIndex = i
@@ -86,6 +96,11 @@ export const insertionSort = (arr: SortElement[]): SortStep[] => {
   const array = copy(arr)
   let comparisons = 0, swaps = 0
 
+  if (array.length === 0) {
+    steps.push({ array: [], description: "Sorting complete!", comparisons, swaps, codeLine: -1 })
+    return steps
+  }
+
   array[0].isSorted = true
   steps.push({ array: copy(array), description: "First element is considered sorted", comparisons, swaps, codeLine: -1 })
 
@@ -116,6 +131,11 @@ export const mergeSort = (arr: SortElement[]): SortStep[] => {
   const steps: SortStep[] = []
   const array = copy(arr)
   let comparisons = 0, swaps = 0
+
+  if (array.length === 0) {
+    steps.push({ array: [], description: "Sorting complete!", comparisons, swaps, codeLine: -1 })
+    return steps
+  }
 
   // Helper internal function
   const helper = (arrRef: SortElement[], start: number, end: number, idxs: number[], depth = 0): SortElement[] => {
@@ -232,6 +252,11 @@ export const heapSort = (arr: SortElement[]): SortStep[] => {
   const steps: SortStep[] = []
   const array = copy(arr)
   let comparisons = 0, swaps = 0
+
+  if (array.length === 0) {
+    steps.push({ array: [], description: "Sorting complete!", comparisons, swaps, codeLine: -1 })
+    return steps
+  }
 
   const heapify = (n: number, i: number) => {
     let largest = i, l = 2 * i + 1, r = 2 * i + 2
