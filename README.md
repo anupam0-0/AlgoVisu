@@ -5,9 +5,9 @@
     Turn complex computer science concepts into clear, interactive animations. Perfect for students, educators, and anyone learning Data Structures and Algorithms.
   </p>
   <p>
-    <a href="https://github.com/darknight08zz/AlgoVisu/stargazers"><img src="https://img.shields.io/github/stars/darknight08zz/AlgoVisu?style=for-the-badge&logo=github&color=orange" alt="GitHub stars"></a>
-    <a href="https://github.com/darknight08zz/AlgoVisu/forks"><img src="https://img.shields.io/github/forks/darknight08zz/AlgoVisu?style=for-the-badge&logo=github&color=blue" alt="GitHub forks"></a>
-    <a href="https://github.com/darknight08zz/AlgoVisu/blob/main/LICENSE"><img src="https://img.shields.io/github/license/darknight08zz/AlgoVisu?style=for-the-badge&color=green" alt="License"></a>
+    <a href="https://github.com/anupam0-0/Algorithm-Visualiser/stargazers"><img src="https://img.shields.io/github/stars/anupam0-0/Algorithm-Visualiser?style=for-the-badge&logo=github&color=orange" alt="GitHub stars"></a>
+    <a href="https://github.com/anupam0-0/Algorithm-Visualiser/forks"><img src="https://img.shields.io/github/forks/anupam0-0/Algorithm-Visualiser?style=for-the-badge&logo=github&color=blue" alt="GitHub forks"></a>
+    <a href="https://github.com/anupam0-0/Algorithm-Visualiser/blob/main/LICENSE"><img src="https://img.shields.io/github/license/anupam0-0/Algorithm-Visualiser?style=for-the-badge&color=green" alt="License"></a>
   </p>
 </div>
 
@@ -108,7 +108,7 @@ Contributions are what make the open-source community such an amazing place to l
 1. **Fork the Project**: Click the 'Fork' button at the top right of this page.
 2. **Clone your Fork**:
    ```bash
-   git clone https://github.com/your-username/AlgoVisu.git
+   git clone https://github.com/username/Algorithm-Visualiser.git
    ```
 3. **Create your Feature Branch**:
    ```bash

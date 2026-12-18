@@ -56,7 +56,7 @@ const Header = () => {
           </div>
           <Button variant="ghost" size="icon" asChild className="h-8 w-8">
             <Link
-              href="https://github.com/darknight08zz/AlgoVisu"
+              href="https://github.com/anupam0-0/Algorithm-Visualiser"
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub"

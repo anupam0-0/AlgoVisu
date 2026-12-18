@@ -73,13 +73,13 @@ export function VisualizerLayout({
   const getDifficultyColor = (diff: string) => {
     switch (diff) {
       case "Beginner":
-        return "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/30";
+        return "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300";
       case "Intermediate":
-        return "bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/30";
+        return "bg-amber-500/10 text-amber-700 dark:text-amber-300";
       case "Advanced":
-        return "bg-rose-500/10 text-rose-700 dark:text-rose-300 border-rose-500/30";
+        return "bg-rose-500/10 text-rose-700 dark:text-rose-300";
       default:
-        return "bg-muted text-muted-foreground border-border";
+        return "bg-muted text-muted-foreground";
     }
   };
 
@@ -97,13 +97,13 @@ export function VisualizerLayout({
     <div className="min-h-[calc(100vh-3.5rem)] bg-background text-foreground">
       <div className="container mx-auto px-4 lg:px-6 py-4 max-w-[90rem] pb-8">
         {/* Page Header */}
-        <div className="mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-border">
+        <div className="mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-2">
           <div className="flex items-start gap-3">
             <Button
               variant="outline"
               size="icon"
               asChild
-              className="h-8 w-8 shrink-0 rounded-md border-border bg-background hover:bg-accent"
+              className="h-8 w-8 shrink-0 rounded-md bg-muted/60 hover:bg-accent"
               title="Back to All Visualizers"
             >
               <Link href="/visualizers">
@@ -117,7 +117,7 @@ export function VisualizerLayout({
                 </h1>
                 <Badge
                   variant="outline"
-                  className={`text-xs font-medium border ${getDifficultyColor(
+                  className={`text-xs font-medium ${getDifficultyColor(
                     difficulty
                   )}`}
                 >
@@ -148,10 +148,10 @@ export function VisualizerLayout({
 
               <TabsContent value="visualize" className="mt-0 space-y-4">
                 {/* Visualization Canvas Card */}
-                <Card className="shadow-none bg-card text-card-foreground border border-border rounded-lg overflow-hidden">
+                <Card className="bg-card/50 text-card-foreground rounded-xl overflow-hidden">
                   <CardContent className="p-0">
                     {hasAlgorithmControls && totalSteps > 0 && (
-                      <div className="px-4 pt-3.5 pb-2.5 border-b border-border bg-muted/30">
+                      <div className="px-4 pt-3.5 pb-2.5 bg-muted/30">
                         <div className="flex items-center justify-between mb-1.5">
                           <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
                             Progress
@@ -172,7 +172,7 @@ export function VisualizerLayout({
 
                 {/* Algorithm Controls */}
                 {hasAlgorithmControls && (
-                  <Card className="shadow-sm bg-card text-card-foreground border border-border rounded-xl">
+                  <Card className="bg-card/50 text-card-foreground rounded-xl">
                     <CardHeader className="pb-3">
                       <CardTitle className="text-base font-semibold flex items-center gap-2">
                         <Play className="h-4 w-4 text-primary" />
@@ -186,14 +186,14 @@ export function VisualizerLayout({
                           size="sm"
                           onClick={onStepBack}
                           disabled={currentStep === 0}
-                          className="h-9 px-3 border-border"
+                          className="h-9 px-3"
                         >
                           <SkipBack className="h-4 w-4" />
                         </Button>
                         {isPlaying ? (
                           <Button
                             onClick={onPause}
-                            className="bg-primary hover:bg-primary/90 text-primary-foreground px-6 h-9 shadow-sm"
+                            className="bg-primary hover:bg-primary/90 text-primary-foreground px-6 h-9"
                           >
                             <Pause className="h-4 w-4 mr-2" />
                             Pause
@@ -201,7 +201,7 @@ export function VisualizerLayout({
                         ) : (
                           <Button
                             onClick={onPlay}
-                            className="bg-primary hover:bg-primary/90 text-primary-foreground px-6 h-9 shadow-sm"
+                            className="bg-primary hover:bg-primary/90 text-primary-foreground px-6 h-9"
                           >
                             <Play className="h-4 w-4 mr-2" />
                             Play
@@ -212,7 +212,7 @@ export function VisualizerLayout({
                           size="sm"
                           onClick={onStepForward}
                           disabled={currentStep >= totalSteps}
-                          className="h-9 px-3 border-border"
+                          className="h-9 px-3"
                         >
                           <SkipForward className="h-4 w-4" />
                         </Button>
@@ -220,14 +220,14 @@ export function VisualizerLayout({
                           variant="outline"
                           size="sm"
                           onClick={onReset}
-                          className="h-9 px-3 border-border hover:bg-destructive/10 hover:text-destructive hover:border-destructive/40"
+                          className="h-9 px-3 hover:bg-destructive/10 hover:text-destructive"
                         >
                           <RotateCcw className="h-4 w-4" />
                         </Button>
                       </div>
 
                       <div className="text-center">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-muted text-xs font-medium text-muted-foreground border border-border">
+                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-muted text-xs font-medium text-muted-foreground">
                           <span
                             className={`w-2 h-2 rounded-full ${
                               isPlaying
@@ -265,7 +265,7 @@ export function VisualizerLayout({
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3">
-                  <div className="p-3 bg-muted/50 rounded-lg border border-border">
+                  <div className="p-3 bg-muted/50 rounded-lg">
                     <div className="flex items-center gap-2 mb-1.5">
                       <Clock className="h-3.5 w-3.5 text-primary" />
                       <span className="text-xs font-medium text-muted-foreground">
@@ -274,12 +274,12 @@ export function VisualizerLayout({
                     </div>
                     <Badge
                       variant="outline"
-                      className="font-mono text-xs text-primary bg-primary/10 border-primary/25"
+                      className="font-mono text-xs text-primary bg-primary/10"
                     >
                       {complexity.time}
                     </Badge>
                   </div>
-                  <div className="p-3 bg-muted/50 rounded-lg border border-border">
+                  <div className="p-3 bg-muted/50 rounded-lg">
                     <div className="flex items-center gap-2 mb-1.5">
                       <Zap className="h-3.5 w-3.5 text-emerald-500" />
                       <span className="text-xs font-medium text-muted-foreground">
@@ -288,7 +288,7 @@ export function VisualizerLayout({
                     </div>
                     <Badge
                       variant="outline"
-                      className="font-mono text-xs text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 border-emerald-500/25"
+                      className="font-mono text-xs text-emerald-700 dark:text-emerald-300 bg-emerald-500/10"
                     >
                       {complexity.space}
                     </Badge>
@@ -307,7 +307,7 @@ export function VisualizerLayout({
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="text-xs text-muted-foreground p-3 bg-muted/50 rounded-lg border border-border leading-relaxed">
+                  <div className="text-xs text-muted-foreground p-3 bg-muted/50 rounded-lg leading-relaxed">
                     Step-by-step explanation will appear here as you progress
                     through the algorithm.
                   </div>
@@ -327,7 +327,7 @@ export function VisualizerLayout({
                 <CardContent className="space-y-3">
                   {applications.map((app, index) => (
                     <div key={index}>
-                      <div className="p-3.5 bg-muted/40 rounded-lg border border-border">
+                      <div className="p-3.5 bg-muted/40 rounded-lg">
                         <h4 className="font-semibold text-sm mb-1.5 text-foreground">
                           {app.title}
                         </h4>
@@ -338,16 +338,14 @@ export function VisualizerLayout({
                           {app.examples.map((example, exIndex) => (
                             <span
                               key={exIndex}
-                              className="text-[11px] bg-background rounded-md px-2.5 py-1 border border-border text-foreground/85"
+                              className="text-[11px] bg-background/70 rounded-md px-2.5 py-1 text-foreground/85"
                             >
                               {example}
                             </span>
                           ))}
                         </div>
                       </div>
-                      {index < applications.length - 1 && (
-                        <Separator className="mt-3" />
-                      )}
+                      {index < applications.length - 1 && <div className="h-2" />}
                     </div>
                   ))}
                 </CardContent>
