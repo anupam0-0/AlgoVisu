@@ -9,10 +9,7 @@ import {
 } from "../components/ui/card";
 import { Badge } from "../components/ui/badge";
 import { Progress } from "../components/ui/progress";
-import { Separator } from "../components/ui/separator";
-import Link from "next/link";
 import {
-  ArrowLeft,
   Play,
   Pause,
   SkipBack,
@@ -98,36 +95,23 @@ export function VisualizerLayout({
       <div className="container mx-auto px-4 lg:px-6 py-4 max-w-[90rem] pb-8">
         {/* Page Header */}
         <div className="mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-2">
-          <div className="flex items-start gap-3">
-            <Button
-              variant="outline"
-              size="icon"
-              asChild
-              className="h-8 w-8 shrink-0 rounded-md bg-muted/60 hover:bg-accent"
-              title="Back to All Visualizers"
-            >
-              <Link href="/visualizers">
-                <ArrowLeft className="h-4 w-4" />
-              </Link>
-            </Button>
-            <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
-                  {title}
-                </h1>
-                <Badge
-                  variant="outline"
-                  className={`text-xs font-medium ${getDifficultyColor(
-                    difficulty
-                  )}`}
-                >
-                  {difficulty}
-                </Badge>
-              </div>
-              <p className="text-xs sm:text-sm text-muted-foreground mt-0.5 max-w-3xl">
-                {description}
-              </p>
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
+                {title}
+              </h1>
+              <Badge
+                variant="outline"
+                className={`text-xs font-medium ${getDifficultyColor(
+                  difficulty
+                )}`}
+              >
+                {difficulty}
+              </Badge>
             </div>
+            <p className="text-xs sm:text-sm text-muted-foreground mt-0.5 max-w-3xl">
+              {description}
+            </p>
           </div>
         </div>
 

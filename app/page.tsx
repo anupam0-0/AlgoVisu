@@ -119,7 +119,7 @@ export default function LandingPage() {
             <div className="relative z-10 max-w-2xl space-y-3">
               <Badge className="bg-white/10 hover:bg-white/15 backdrop-blur-sm text-[11px] font-semibold uppercase tracking-widest text-[#e9d5ff] gap-1.5">
                 <Sparkles className="h-3 w-3 text-[#c084fc]" />
-                26 Interactive DSA Modules
+                25 Interactive DSA Modules
               </Badge>
               <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-white">
                 Master Algorithms Visually

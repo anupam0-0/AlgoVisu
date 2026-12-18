@@ -327,17 +327,6 @@ export const NAV_SECTIONS: NavSection[] = [
         category: "applications",
         relatedTo: ["avl"],
       },
-      {
-        id: "performance-benchmark",
-        title: "Performance Benchmark",
-        shortTitle: "Benchmark",
-        href: "/visualizers/performance-benchmark",
-        description: "Compare execution time and operation counts on custom datasets",
-        difficulty: "Advanced",
-        topics: ["Big O", "Empirical Analysis"],
-        category: "applications",
-        relatedTo: ["sorting", "sorting-race"],
-      },
     ],
   },
 ];

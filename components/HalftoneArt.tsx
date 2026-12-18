@@ -101,7 +101,6 @@ export function getPaletteForId(id: string): HalftonePalette {
     "prefix-search-visualizer": "sky",
     "mst-clustering": "indigo",
     "realtime-leaderboard": "rose",
-    "performance-benchmark": "emerald",
   };
   return map[id] ?? "cyber";
 }
@@ -125,7 +124,6 @@ export function HalftoneArt({
       case "sorting":
       case "sorting-race":
       case "ecommerce-ranking":
-      case "performance-benchmark":
         return (
           <g>
             {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => {

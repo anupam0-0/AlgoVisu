@@ -203,7 +203,7 @@ export function AppSidebar({ onNavigate, className = "" }: AppSidebarProps) {
       <div className="px-3 py-2.5 text-[11px] text-muted-foreground flex items-center justify-between shrink-0">
         <span className="flex items-center gap-1.5">
           <FolderTree className="h-3.5 w-3.5 text-primary" />
-          <span>26 Modules</span>
+          <span>25 Modules</span>
         </span>
         <div className="flex items-center gap-2" title="Difficulty legend">
           <span className="inline-flex items-center gap-1">

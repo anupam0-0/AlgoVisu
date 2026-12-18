@@ -64,7 +64,6 @@ const ITEM_ICONS: Record<string, React.ReactNode> = {
   "prefix-search-visualizer": <Search className="h-5 w-5" />,
   "mst-clustering": <GitBranch className="h-5 w-5" />,
   "realtime-leaderboard": <Trophy className="h-5 w-5" />,
-  "performance-benchmark": <ChartBar className="h-5 w-5" />,
 };
 
 const SECTION_ICONS: Record<CategoryId, React.ReactNode> = {
